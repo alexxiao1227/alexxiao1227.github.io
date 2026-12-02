@@ -1,0 +1,5 @@
+# Everyone (search engines and AI answer engines) welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://alexxiao1227.github.io/sitemap.xml
