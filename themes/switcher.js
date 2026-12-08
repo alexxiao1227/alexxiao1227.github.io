@@ -6,6 +6,7 @@
     { id: "brutalist", label: "Brutalist", file: "brutalist.html" },
     { id: "bento", label: "Bento", file: "bento.html" },
     { id: "prada", label: "Prada", file: "prada.html" },
+    { id: "redrising", label: "Red Rising", file: "redrising.html" },
     { id: "current", label: "Current (Anduril)", file: "../index.html" }
   ];
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
