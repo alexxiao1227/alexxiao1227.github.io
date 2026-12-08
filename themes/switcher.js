@@ -3,9 +3,7 @@
   var THEMES = [
     { id: "index", label: "All themes", file: "index.html" },
     { id: "editorial", label: "Editorial", file: "editorial.html" },
-    { id: "aurora", label: "Aurora", file: "aurora.html" },
     { id: "brutalist", label: "Brutalist", file: "brutalist.html" },
-    { id: "terminal", label: "Terminal", file: "terminal.html" },
     { id: "bento", label: "Bento", file: "bento.html" },
     { id: "prada", label: "Prada", file: "prada.html" },
     { id: "current", label: "Current (Anduril)", file: "../index.html" }
