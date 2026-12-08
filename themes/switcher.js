@@ -8,6 +8,7 @@
     { id: "prada", label: "Prada", file: "prada.html" },
     { id: "redrising", label: "Red Rising", file: "redrising.html" },
     { id: "orv", label: "Omniscient Reader", file: "orv.html" },
+    { id: "wukong", label: "Wukong", file: "wukong.html" },
     { id: "current", label: "Current (Anduril)", file: "../index.html" }
   ];
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
