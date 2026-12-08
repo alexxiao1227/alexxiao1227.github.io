@@ -6,9 +6,6 @@
     { id: "brutalist", label: "Brutalist", file: "brutalist.html" },
     { id: "bento", label: "Bento", file: "bento.html" },
     { id: "prada", label: "Prada", file: "prada.html" },
-    { id: "redrising", label: "Red Rising", file: "redrising.html" },
-    { id: "orv", label: "Omniscient Reader", file: "orv.html" },
-    { id: "wukong", label: "Wukong", file: "wukong.html" },
     { id: "limbus", label: "Limbus", file: "limbus.html" },
     { id: "current", label: "Current (Anduril)", file: "../index.html" }
   ];
