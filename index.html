@@ -24,11 +24,12 @@
 <meta name="twitter:image" content="https://alexxiao1227.github.io/og-image.png?v=3">
 <link rel="preconnect" href="https://www.google.com">
 <meta name="color-scheme" content="dark light">
+<script>(function(){var h=document.documentElement;if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){h.classList.add("js-gs");window.__gsFail=setTimeout(function(){h.classList.remove("js-gs")},3500)}})();</script>
 <script>try{if(!localStorage.getItem("wrapbar-x"))document.documentElement.classList.add("has-bar")}catch(e){document.documentElement.classList.add("has-bar")}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://alexxiao1227.github.io/#profile","url":"https://alexxiao1227.github.io/","name":"Alex Xiao","dateModified":"2026-12-02","mainEntity":{"@id":"https://alexxiao1227.github.io/#person"}},{"@type":"Person","@id":"https://alexxiao1227.github.io/#person","name":"Alex Xiao","url":"https://alexxiao1227.github.io/","image":"https://alexxiao1227.github.io/avatar.jpg","email":"mailto:alexxiao1227@gmail.com","description":"UC Berkeley Industrial Engineering & Operations Research (IEOR) student, class of 2028. Growth and product operator: former Head of Growth at Ditto AI, product growth at Jobright. Incoming Power Electronics Purchasing Intern at Tesla, Spring 2027. Featured by Bloomberg, the Los Angeles Times and the New York Post in December 2025 (then a freshman analytics major and Ditto AI director) on job seekers using dating apps to network.","jobTitle":"Growth and product operator","alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Berkeley","sameAs":"https://www.berkeley.edu/"},"address":{"@type":"PostalAddress","addressLocality":"Berkeley","addressRegion":"CA","addressCountry":"US"},"knowsAbout":["Growth marketing","Product management","Go-to-market","Creator and UGC campaigns","Supply chain","Procurement","AI automation","Industrial engineering and operations research"],"sameAs":["https://www.linkedin.com/in/alexxiao1227/","https://github.com/alexxiao1227","https://alexxiao1227.github.io/content-portfolio/"],"subjectOf":[{"@type":"NewsArticle","headline":"Tough Job Market Has People Using Dating Apps to Get Interviews","publisher":{"@type":"Organization","name":"Bloomberg"},"datePublished":"2025-12-29","url":"https://www.bloomberg.com/news/articles/2025-12-29/tough-job-market-has-people-using-dating-apps-to-get-interviews-mjqzm1bo"},{"@type":"NewsArticle","headline":"Desperate job seekers use dating apps to get interviews, referrals","publisher":{"@type":"Organization","name":"New York Post"},"datePublished":"2025-12-29","url":"https://nypost.com/2025/12/29/business/desperate-job-seekers-use-dating-apps-to-get-interviews-referrals/"},{"@type":"NewsArticle","headline":"Job market is so tough job seekers are turning to dating apps","publisher":{"@type":"Organization","name":"The Independent"},"url":"https://www.the-independent.com/news/world/americas/job-market-economy-dating-apps-b2891852.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://alexxiao1227.github.io/#profile","url":"https://alexxiao1227.github.io/","name":"Alex Xiao","dateModified":"2026-12-08","mainEntity":{"@id":"https://alexxiao1227.github.io/#person"}},{"@type":"Person","@id":"https://alexxiao1227.github.io/#person","name":"Alex Xiao","url":"https://alexxiao1227.github.io/","image":"https://alexxiao1227.github.io/avatar.jpg","email":"mailto:alexxiao1227@gmail.com","description":"UC Berkeley Industrial Engineering & Operations Research (IEOR) student, class of 2028. Growth and product operator: former Head of Growth at Ditto AI, product growth at Jobright. Incoming Power Electronics Purchasing Intern at Tesla, Spring 2027. Featured by Bloomberg, the Los Angeles Times and the New York Post in December 2025 (then a freshman analytics major and Ditto AI director) on job seekers using dating apps to network.","jobTitle":"Growth and product operator","alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Berkeley","sameAs":"https://www.berkeley.edu/"},"address":{"@type":"PostalAddress","addressLocality":"Berkeley","addressRegion":"CA","addressCountry":"US"},"knowsAbout":["Growth marketing","Product management","Go-to-market","Creator and UGC campaigns","Supply chain","Procurement","AI automation","Industrial engineering and operations research"],"sameAs":["https://www.linkedin.com/in/alexxiao1227/","https://github.com/alexxiao1227","https://alexxiao1227.github.io/content-portfolio/"],"subjectOf":[{"@type":"NewsArticle","headline":"Tough Job Market Has People Using Dating Apps to Get Interviews","publisher":{"@type":"Organization","name":"Bloomberg"},"datePublished":"2025-12-29","url":"https://www.bloomberg.com/news/articles/2025-12-29/tough-job-market-has-people-using-dating-apps-to-get-interviews-mjqzm1bo"},{"@type":"NewsArticle","headline":"Desperate job seekers use dating apps to get interviews, referrals","publisher":{"@type":"Organization","name":"New York Post"},"datePublished":"2025-12-29","url":"https://nypost.com/2025/12/29/business/desperate-job-seekers-use-dating-apps-to-get-interviews-referrals/"},{"@type":"NewsArticle","headline":"Job market is so tough job seekers are turning to dating apps","publisher":{"@type":"Organization","name":"The Independent"},"url":"https://www.the-independent.com/news/world/americas/job-market-economy-dating-apps-b2891852.html"}]}]}</script>
 
 <style>
 /* ============================================================
@@ -748,6 +749,100 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
   .nav{opacity:1;translate:0 0}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   v4 (Dec 2026): Lenis smooth scroll, GSAP (ScrollTrigger + SplitText),
+   Vanta 3D hero, and effects ported from React Bits
+   ============================================================ */
+html.lenis,html.lenis body{scroll-behavior:auto!important}
+
+/* Vanta globe in the hero (desktop, WebGL, motion allowed) */
+.hero-field .vanta-canvas{opacity:0;transition:opacity 1.8s var(--ease)}
+.hero-field.vanta-on .vanta-canvas{opacity:.8}
+.hero-field.vanta-on #fieldCanvas{display:none}
+:root[data-theme="light"] .hero-field.vanta-on .vanta-canvas{opacity:.6}
+
+/* SplitText hero name: GSAP owns the entrance when it is available */
+.js-gs .hero h1 .ln span{animation:none}
+.gs .hero h1 .ln span{translate:0 0}
+.hero h1 .ch{display:inline-block;will-change:transform}
+
+/* ScrollReveal statement: GSAP scrubs opacity + blur per word */
+.gs .statement .w{opacity:1;transition:none;will-change:opacity,filter}
+.gs .statement{transform-origin:0% 50%}
+
+/* ScrollVelocity marquee: JS drives the track */
+.gs .mq-track{animation:none}
+
+/* Magnet wrapper */
+.magnet{display:inline-flex;will-change:transform}
+
+/* ClickSpark canvas */
+#sparkCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+/* StarBorder on the incoming chip: a light that travels the rim */
+.hero-chip .sb-wrap{
+  position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.hero-chip .sb{position:absolute;width:300%;height:50%;border-radius:50%;opacity:.9;background:radial-gradient(circle,var(--volt),transparent 10%)}
+.hero-chip .sb-b{bottom:-11px;right:-250%;animation:sbB 6s linear infinite alternate}
+.hero-chip .sb-t{top:-10px;left:-250%;animation:sbT 6s linear infinite alternate}
+@keyframes sbB{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-100%,0);opacity:0}}
+@keyframes sbT{0%{transform:translate(0,0);opacity:1}100%{transform:translate(100%,0);opacity:0}}
+
+/* New-role tag */
+.newtag{
+  display:inline-block;margin-right:10px;font-size:.66rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--field);background:var(--ice);padding:2px 8px;border-radius:999px;vertical-align:middle;translate:0 -1px;
+}
+.badge.new{color:var(--ice);border-color:var(--ice-dim)}
+.mq-track li small.new{color:var(--ice);border-color:var(--ice-dim)}
+
+/* Now: wide Scouty card with the Infinilearn weekly chart */
+.now-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:0;overflow:hidden;flex-direction:initial}
+.now-wide .nw-main{position:relative;padding:26px 26px 24px;display:flex;flex-direction:column;min-height:214px;min-width:0}
+.now-wide .nw-viz{
+  position:relative;padding:20px 26px 18px;border-left:1px solid var(--line);min-width:0;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
+  background:linear-gradient(90deg,rgba(191,227,255,.05),transparent 70%);
+}
+:root[data-theme="light"] .now-wide .nw-viz{background:linear-gradient(90deg,rgba(47,107,255,.05),transparent 70%)}
+.nw-cap{position:absolute;left:26px;right:26px;top:20px;display:flex;justify-content:space-between;gap:12px;font-size:.74rem;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.nw-cap b{font-weight:400;color:var(--ice)}
+.nw-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;height:128px;margin-top:56px}
+.nw-bars > div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px;min-width:0;text-align:center}
+.nw-bars i{display:block;border-radius:6px 6px 2px 2px;background:var(--ink-3);opacity:.4;transform-origin:50% 100%;min-height:3px}
+.nw-bars .me i{background:linear-gradient(180deg,var(--ice),var(--ice-dim));opacity:.95}
+.nw-bars .me:last-child i{box-shadow:0 0 22px var(--ice-dim)}
+.nw-bars b{font-size:.8rem;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1}
+.nw-bars .me b{color:var(--ink)}
+.nw-bars span{font-family:var(--mono);font-size:.7rem;color:var(--ink-3);white-space:nowrap}
+.nw-mark{position:absolute;left:calc(26px + (100% - 52px) * .4 - 1px);top:50px;bottom:36px;width:1px;background:repeating-linear-gradient(180deg,var(--ice-dim) 0 3px,transparent 3px 7px);pointer-events:none}
+.nw-mark em{position:absolute;top:0;left:8px;font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--ice);white-space:nowrap;letter-spacing:.04em}
+@media(max-width:700px){
+  .now-wide{grid-template-columns:1fr}
+  .now-wide .nw-viz{border-left:0;border-top:1px solid var(--line)}
+  .now-wide .nw-main{min-height:0}
+}
+.now-card{transform-style:preserve-3d}
+
+/* Footer credits */
+footer .built{flex-basis:100%;font-size:.76rem;opacity:.8}
+footer .built a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-chip .sb-wrap{display:none}
+  #sparkCanvas{display:none}
+}
+
+/* sticky rails clear the Wrapped banner too */
+.sec-rail{top:calc(var(--nav-h) + 36px + var(--bar-h))}
+/* keep hero copy crisp over the globe */
+.hero-field .vanta-canvas{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.5) 42%,#000 64%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.5) 42%,#000 64%)}
+.logo.full{background:none;box-shadow:inset 0 0 0 1px var(--line-2)}
+.logo.full img{width:100%;height:100%;border-radius:0;object-fit:cover}
 </style>
 </head>
 <body>
@@ -821,6 +916,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
   <div class="mq-track" id="mqTrack">
     <ul>
       <li><span class="logo light" data-letter="T"><img src="https://www.google.com/s2/favicons?domain=tesla.com&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Tesla<small>Incoming</small></li>
+      <li><span class="logo light" data-letter="S"><img src="https://www.google.com/s2/favicons?domain=tryscouty.com&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Scouty<small class="new">New</small></li>
+      <li><span class="logo light" data-letter="I"><img src="https://www.google.com/s2/favicons?domain=infinilearn.com&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Infinilearn (YC W27)</li>
+      <li><span class="logo light" data-letter="E"><img src="https://www.google.com/s2/favicons?domain=eazo.ai&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Eazo</li>
+      <li><span class="logo full" data-letter="H"><img src="hnch.jpg" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>HNCH</li>
       <li><span class="logo" data-letter="S"><img src="https://www.google.com/s2/favicons?domain=salesforce.com&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Salesforce</li>
       <li><span class="logo light" data-letter="N"><img src="https://www.google.com/s2/favicons?domain=nike.com&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Nike × Cal Athletics</li>
       <li><span class="logo light" data-letter="U"><img src="https://www.google.com/s2/favicons?domain=uber.com&sz=128" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>Uber</li>
@@ -855,11 +954,11 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
 <!-- ========================= NOW ========================= -->
 <section id="now">
   <div class="wrap sec">
-    <div class="sec-rail rv"><h2>Now</h2><p>Four roles running in parallel this semester. Tesla starts in January.</p><span class="idx">Fall 2026 → Spring 2027</span></div>
+    <div class="sec-rail rv"><h2>Now</h2><p>Seven roles running in parallel this semester. Tesla starts in January.</p><span class="idx">Fall 2026 → Spring 2027</span></div>
     <div>
       <article class="glass next-card rv" id="next" aria-label="Next: Tesla, Spring 2027">
         <div class="next-main">
-          <span class="mono next-id"><span class="blip"></span>NEXT / SPRING 2027</span>
+          <span class="mono next-id"><span class="blip"></span><span data-decrypt>NEXT / SPRING 2027</span></span>
           <div class="next-co">
             <span class="logo light" data-letter="T"><img src="https://www.google.com/s2/favicons?domain=tesla.com&sz=128" alt="" width="30" height="30" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span>
             <div><div class="co">Tesla</div><div class="role">Power Electronics Purchasing Intern · Palo Alto, CA</div></div>
@@ -879,6 +978,34 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
         </div>
       </article>
     <div class="now-grid rv-stagger">
+      <article class="glass now-card now-wide">
+        <div class="nw-main">
+          <span class="since"><span class="newtag">New</span>since Nov 2026</span>
+          <span class="logo light" data-letter="S"><img src="https://www.google.com/s2/favicons?domain=tryscouty.com&sz=128" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><div class="co">Scouty</div><div class="role">Campaign Manager · Infinilearn (YC W27)</div>
+          <div class="kpi"><b>320K+</b><span>views across 460+ creator posts on the Infinilearn campaign since Nov 16</span></div>
+        </div>
+        <div class="nw-viz" role="img" aria-label="Infinilearn campaign views by week. Week of Nov 2: 20K. Nov 9: 64K. Nov 16, when I started: 52K. Nov 23: 96K. Nov 30: 149K.">
+          <div class="nw-cap mono"><span>Infinilearn · views per week</span><b>2.8× in two weeks</b></div>
+          <div class="nw-bars" id="nwBars" aria-hidden="true">
+            <div><b>20K</b><i style="height:14%"></i><span>Nov 2</span></div>
+            <div><b>64K</b><i style="height:43%"></i><span>Nov 9</span></div>
+            <div class="me"><b>52K</b><i style="height:35%"></i><span>Nov 16</span></div>
+            <div class="me"><b>96K</b><i style="height:64%"></i><span>Nov 23</span></div>
+            <div class="me"><b>149K</b><i style="height:100%"></i><span>Nov 30</span></div>
+          </div>
+          <span class="nw-mark" aria-hidden="true"><em>Nov 16 · I start</em></span>
+        </div>
+      </article>
+      <article class="glass now-card">
+        <span class="since"><span class="newtag">New</span>since Nov 2026</span>
+        <span class="logo light" data-letter="E"><img src="https://www.google.com/s2/favicons?domain=eazo.ai&sz=128" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><div class="co">Eazo</div><div class="role">U.S. Growth (contract)</div>
+        <div class="kpi"><b>@EazoAgent</b><span>mascot account on X, run day to day</span></div>
+      </article>
+      <article class="glass now-card">
+        <span class="since"><span class="newtag">New</span>since Dec 2026</span>
+        <span class="logo full" data-letter="H"><img src="hnch.jpg" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><div class="co">HNCH</div><div class="role">Product Intern · Cerebral Labs</div>
+        <div class="kpi"><b>iOS</b><span>build testing and brand-account content</span></div>
+      </article>
       <article class="glass now-card">
         <span class="since">since Oct 2026</span>
         <span class="logo" data-letter="J"><img src="https://www.google.com/s2/favicons?domain=jobright.ai&sz=128" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><div class="co">Jobright</div><div class="role">Product Growth &amp; Events</div>
@@ -911,7 +1038,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
     <div>
       <div class="glass tl rv" id="timeline">
         <div class="tl-head">
-          <span class="mono">12 roles · 11 companies · Jun 2025 → May 2027</span>
+          <span class="mono">15 roles · 14 companies · Jun 2025 → May 2027</span>
           <span class="mono tl-legend" aria-hidden="true"><span><i class="lg-past"></i>past</span><span><i class="lg-live"></i>active</span><span><i class="lg-fut"></i>incoming</span></span>
         </div>
         <div class="tl-body" id="tlBody" aria-hidden="true"></div>
@@ -944,6 +1071,54 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
             <li>Will build <b>should-cost models</b> and set directed-buy pricing for Tier 2 and Tier 3 components.</li>
             </ul>
           </div></div></div>
+        </article>
+
+        <article class="glass xp" data-s="2026-11-16" data-e="now" data-n="Scouty" data-t="growth">
+          <button class="xp-head" aria-expanded="false">
+            <span class="when">Nov 2026<br><em>Present</em></span>
+            <span class="logo light" data-letter="S"><img src="https://www.google.com/s2/favicons?domain=tryscouty.com&sz=128" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><span><span class="co">Scouty</span><span class="badge new">New</span><br><span class="title">Campaign Manager · Infinilearn (YC W27)</span></span>
+            <span class="sig">320K+ views · 460+ posts</span>
+            <span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5 6 8.5l4-4"/></svg></span>
+          </button>
+          <div class="xp-body"><div><div class="xp-inner">
+            <p class="ctx">Scouty runs creator marketing campaigns for startups. I run client campaigns end to end, starting with Infinilearn (YC W27), a free multiplayer math RPG for grades 3 to 9. Numbers are from campaign analytics as of Dec 8, 2026.</p>
+            <ul>
+            <li><b>Infinilearn:</b> since I started on Nov 16, the campaign has put out <b>460+ tracked posts and 320K+ views</b> across TikTok, Instagram, YouTube Shorts and Facebook from a 10-creator roster.</li>
+            <li>Weekly views went from 52K to 149K in two weeks (<b>2.8×</b>) as posting volume grew from 77 to 200 posts a week.</li>
+            <li>Rewrote the creator brief to speak to <b>parents and teachers</b>, the people who actually sign kids up, instead of students.</li>
+            <li>Run creator onboarding, warm-up accounts, draft feedback and payout review day to day in Discord.</li>
+            <li>Audited every creator's bio link so signups attribute to the right creator code.</li>
+            <li>Feed product feedback into Scouty's campaign tooling: creator reminders, the onboarding flow and the partner dashboard.</li>
+            </ul>
+          </div></div></div>
+        </article>
+
+        <article class="glass xp" data-s="2026-11-30" data-e="now" data-n="Eazo" data-t="growth product">
+          <button class="xp-head" aria-expanded="false">
+            <span class="when">Nov 2026<br><em>Present</em></span>
+            <span class="logo light" data-letter="E"><img src="https://www.google.com/s2/favicons?domain=eazo.ai&sz=128" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><span><span class="co">Eazo</span><span class="badge new">New</span><br><span class="title">U.S. Growth (Contract)</span></span>
+            <span class="sig">X · UGC · user testing</span>
+            <span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5 6 8.5l4-4"/></svg></span>
+          </button>
+          <div class="xp-body"><div><div class="xp-inner"><ul>
+            <li>Run <b>U.S. growth</b> for Eazo, an AI platform for turning ideas into games, tools and interactive apps without code, working async with the product and GTM team in China.</li>
+            <li>Run the <b>@EazoAgent</b> mascot account on X day to day: posts, replies and community.</li>
+            <li>Drafted the U.S. creator UGC test plan, and test new builds to send bugs and feedback to the product team.</li>
+          </ul></div></div></div>
+        </article>
+
+        <article class="glass xp" data-s="2026-12-01" data-e="now" data-n="HNCH" data-t="product growth">
+          <button class="xp-head" aria-expanded="false">
+            <span class="when">Dec 2026<br><em>Present</em></span>
+            <span class="logo full" data-letter="H"><img src="hnch.jpg" alt="" width="26" height="26" loading="lazy" decoding="async" onerror="window.__logoErr(this)"></span><span><span class="co">HNCH</span><span class="badge new">New</span><br><span class="title">Product Intern · Cerebral Labs</span></span>
+            <span class="sig">Consumer iOS · product + content</span>
+            <span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5 6 8.5l4-4"/></svg></span>
+          </button>
+          <div class="xp-body"><div><div class="xp-inner"><ul>
+            <li>Product intern at Cerebral Labs on <b>HNCH</b>, an iOS app for discovering and acting on takes across style, sports, markets and deals.</li>
+            <li>Test new builds ahead of release and flag confusing flows and copy to the product team.</li>
+            <li>Own content ideas for the brand account, with every hook leading into something the app does.</li>
+          </ul></div></div></div>
         </article>
 
         <article class="glass xp" data-s="2026-10" data-e="now" data-n="Jobright" data-t="growth product">
@@ -1155,13 +1330,13 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
 <!-- ========================= CONTENT ========================= -->
 <section id="content">
   <div class="wrap sec">
-    <div class="sec-rail rv"><h2>Content</h2><p>Short-form I filmed, scripted or directed lives on its own site. Every number is organic.</p><span class="idx">18 videos · 7.1M views</span></div>
+    <div class="sec-rail rv"><h2>Content</h2><p>Short-form I filmed, scripted or directed, plus the creator campaigns I run, lives on its own site. Every number is organic.</p><span class="idx">18 videos · 7.1M views</span></div>
     <a class="glass portal rv" href="https://alexxiao1227.github.io/content-portfolio/" target="_blank" rel="noopener" aria-label="Open the content portfolio (opens in a new tab)">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <div class="portal-text">
-        <span class="mono portal-id"><span class="blip"></span>MODULE 03 / CONTENT</span>
+        <span class="mono portal-id"><span class="blip"></span><span data-decrypt>MODULE 03 / CONTENT</span></span>
         <h3>Content<br>portfolio</h3>
-        <p>Every video I filmed, scripted or directed for Ditto, DoorList, swsh, TurboLearn AI and Capri Sun, with live view counts, plus the accounts I ran end to end.</p>
+        <p>Every video I filmed, scripted or directed for Ditto, DoorList, swsh, TurboLearn AI and Capri Sun, with live view counts, plus the accounts and creator campaigns I ran end to end, including the live Infinilearn (YC W27) campaign.</p>
         <div class="portal-stats">
           <div><b>18</b><span>videos</span></div>
           <div><b>7.1M</b><span>views, selected</span></div>
@@ -1270,9 +1445,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
 
 <footer>
   <span>Alex Xiao — Berkeley, CA</span>
-  <span>Updated Nov 2026 · <a href="wrapped">2026 Wrapped</a> · press <kbd>/</kbd> to jump anywhere</span>
+  <span>Updated Dec 2026 · <a href="wrapped">2026 Wrapped</a> · press <kbd>/</kbd> to jump anywhere</span>
   <a href="https://alexxiao1227.github.io/">alexxiao1227.github.io</a>
   <span>© 2026</span>
+  <span class="built">Motion built on <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">Lenis</a>, <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">GSAP</a>, <a href="https://github.com/tengbao/vanta" target="_blank" rel="noopener">Vanta</a> and effects ported from <a href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noopener">React Bits</a>.</span>
 </footer>
 
 <div class="cmdk" id="cmdk" hidden>
@@ -1289,6 +1465,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 14px + var(--bar-h))}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 window.__logoErr=function(img){
   img.classList.add('err'); var p=img.parentNode; if(!p.querySelector('img:not(.err)')) p.classList.add('fallback');
@@ -1339,6 +1519,7 @@ window.__logoErr=function(img){
     var curvePts = [];
     for (var i=0;i<=120;i++){ var x=i/120; curvePts.push({x:x, y:Math.pow(x,2.6)}); }
     function draw(now){
+      if (window.__vantaOn){ ctx.clearRect(0,0,W,H); return; }
       var t=(now-t0)/1000;
       var dark = root.getAttribute('data-theme')!=='light';
       ctx.clearRect(0,0,W,H);
@@ -1438,7 +1619,7 @@ window.__logoErr=function(img){
       var k = Math.floor(p*words.length);
       for (var i=0;i<words.length;i++){ words[i].classList.toggle('on', i<k); }
     }
-    window.addEventListener('scroll',rafT(updateWords),{passive:true}); updateWords();
+    if (window.gsap && window.ScrollTrigger){ /* v4: GSAP scrubs the words */ } else { window.addEventListener('scroll',rafT(updateWords),{passive:true}); updateWords(); }
   } else if (st){ st.querySelectorAll('.w').forEach(function(w){w.classList.add('on');}); }
 
   /* ---------- Experience accordions ---------- */
@@ -1558,7 +1739,7 @@ window.__logoErr=function(img){
   /* ---------- Experience timeline (built from the role cards) ---------- */
   var tlBody=document.getElementById('tlBody'), tlRows=[];
   var M0=2025*12+5, MN=24; // Jun 2025 through May 2027
-  function mIdx(s){ var a=s.split('-'); return (+a[0])*12+(+a[1]-1)-M0; }
+  function mIdx(s){ var a=s.split('-'); return (+a[0])*12+(+a[1]-1)-M0+(a[2]?(+a[2]-1)/31:0); }
   if (tlBody){
     var nd=new Date(), nowM=nd.getFullYear()*12+nd.getMonth()-M0+(nd.getDate()-1)/31;
     nowM=Math.max(0,Math.min(MN,nowM));
@@ -1580,7 +1761,7 @@ window.__logoErr=function(img){
   function openRole(c){
     if (c.classList.contains('off')) setFilter('all');
     setOpen(c,true); syncToggle();
-    c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    if (window.__scrollToEl) window.__scrollToEl(c); else c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
 
   /* ---------- Experience filters ---------- */
@@ -1605,8 +1786,8 @@ window.__logoErr=function(img){
   var ck=document.getElementById('cmdk'), ckIn=document.getElementById('cmdkInput'), ckList=document.getElementById('cmdkList');
   var ckItems=[], ckView=[], ckSel=0, ckPrev=null, toastEl=document.getElementById('toast'), toastT;
   function toast(m){ toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove('on'); },1900); }
-  function go(id){ var el=document.getElementById(id); if (el) el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-  [['Now','now','Tesla next, four roles live'],['Experience','experience','Timeline and full record'],['Content','content','Short-form portfolio'],['Capabilities','capabilities','Skills and certifications'],['Education','education','UC Berkeley IEOR'],['Contact','contact','Email, LinkedIn, phone']].forEach(function(s){
+  function go(id){ var el=document.getElementById(id); if (!el) return; if (window.__scrollToEl) window.__scrollToEl(el); else el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+  [['Now','now','Tesla next, seven roles live'],['Experience','experience','Timeline and full record'],['Content','content','Short-form portfolio'],['Capabilities','capabilities','Skills and certifications'],['Education','education','UC Berkeley IEOR'],['Contact','contact','Email, LinkedIn, phone']].forEach(function(s){
     ckItems.push({g:'Sections',l:s[0],h:s[2],run:function(){ go(s[1]); }});
   });
   Array.prototype.forEach.call(cards,function(c){
@@ -1672,6 +1853,234 @@ window.__logoErr=function(img){
       else if (k==='Enter'){ e.preventDefault(); ckRun(ckSel); }
       else if (k==='Tab'){ e.preventDefault(); }
     });
+  }
+})();
+</script>
+<script>
+/* ============================================================
+   v4 motion layer (Dec 2026)
+   Lenis (darkroomengineering/lenis) · GSAP + ScrollTrigger + SplitText (greensock/GSAP)
+   Vanta GLOBE (tengbao/vanta) · vanilla ports of React Bits effects (DavidHDev/react-bits):
+   SplitText, ScrollReveal, ScrollVelocity, DecryptedText, Magnet, ClickSpark, StarBorder, TiltedCard
+   Everything here is additive: if a library is missing the page still works.
+   ============================================================ */
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover=window.matchMedia('(hover:hover)').matches;
+  var hasG=!!(window.gsap && window.ScrollTrigger);
+  clearTimeout(window.__gsFail);
+  if (!hasG || reduce) root.classList.remove('js-gs');
+
+  /* ---------- Lenis smooth scroll ---------- */
+  var lenis=null;
+  function navOffset(){ var cs=getComputedStyle(root); return (parseFloat(cs.getPropertyValue('--nav-h'))||64)+30+(parseFloat(cs.getPropertyValue('--bar-h'))||0); }
+  if (window.Lenis && !reduce){
+    try{
+      lenis=new Lenis({ lerp:.11, wheelMultiplier:1, smoothWheel:true, anchors:true, autoRaf:!hasG });
+      window.__lenis=lenis;
+      if (hasG){
+        lenis.on('scroll',ScrollTrigger.update);
+        gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+      var ck=document.getElementById('cmdk');
+      if (ck && 'MutationObserver' in window){
+        new MutationObserver(function(){ if (ck.hidden) lenis.start(); else lenis.stop(); }).observe(ck,{attributes:true,attributeFilter:['hidden']});
+        var ckl=document.getElementById('cmdkList'); if (ckl) ckl.setAttribute('data-lenis-prevent','');
+      }
+    }catch(e){ lenis=null; }
+  }
+  window.__scrollToEl=function(el){
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el,{offset:-navOffset(),duration:1.1});
+    else el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  };
+
+  /* ---------- StarBorder (React Bits) on the incoming chip ---------- */
+  var chip=document.querySelector('.hero-chip');
+  if (chip && !reduce){
+    var sbw=document.createElement('span'); sbw.className='sb-wrap'; sbw.setAttribute('aria-hidden','true');
+    sbw.innerHTML='<i class="sb sb-b"></i><i class="sb sb-t"></i>'; chip.appendChild(sbw);
+  }
+
+  /* ---------- Magnet (React Bits): element leans toward the cursor ---------- */
+  if (canHover && !reduce){
+    var mags=[];
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-actions .btn-solid,.nav .cta'),function(el){
+      var w=document.createElement('span'); w.className='magnet'; el.parentNode.insertBefore(w,el); w.appendChild(el);
+      mags.push({w:w,on:false,nav:!!el.closest('.nav')});
+    });
+    var PAD=70, STR=3;
+    window.addEventListener('mousemove',function(e){
+      for (var i=0;i<mags.length;i++){
+        var m=mags[i], r=m.w.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+        var dx=Math.abs(cx-e.clientX), dy=Math.abs(cy-e.clientY);
+        var pad=m.nav?6:PAD, str=m.nav?6:STR;
+        if (dx<r.width/2+pad && dy<r.height/2+pad){
+          m.on=true; m.w.style.transition='transform .3s ease-out';
+          m.w.style.transform='translate3d('+((e.clientX-cx)/str).toFixed(1)+'px,'+((e.clientY-cy)/str).toFixed(1)+'px,0)';
+        } else if (m.on){
+          m.on=false; m.w.style.transition='transform .5s ease-in-out'; m.w.style.transform='translate3d(0,0,0)';
+        }
+      }
+    },{passive:true});
+  }
+
+  /* ---------- ClickSpark (React Bits): sparks on every click ---------- */
+  if (!reduce){
+    var sc=document.createElement('canvas'); sc.id='sparkCanvas'; sc.setAttribute('aria-hidden','true'); document.body.appendChild(sc);
+    var sx=sc.getContext('2d'), sparks=[], sraf=0, sdpr=1;
+    function ssize(){ sdpr=Math.min(window.devicePixelRatio||1,2); sc.width=innerWidth*sdpr; sc.height=innerHeight*sdpr; sx.setTransform(sdpr,0,0,sdpr,0,0); }
+    ssize(); window.addEventListener('resize',ssize,{passive:true});
+    function sdraw(now){
+      sx.clearRect(0,0,innerWidth,innerHeight);
+      var col=getComputedStyle(root).getPropertyValue('--ice').trim()||'#BFE3FF';
+      sparks=sparks.filter(function(s){
+        var p=(now-s.t)/420; if (p>=1) return false;
+        var e=p*(2-p), d=e*18, len=10*(1-e);
+        var x1=s.x+d*Math.cos(s.a), y1=s.y+d*Math.sin(s.a), x2=s.x+(d+len)*Math.cos(s.a), y2=s.y+(d+len)*Math.sin(s.a);
+        sx.strokeStyle=col; sx.lineWidth=1.6; sx.beginPath(); sx.moveTo(x1,y1); sx.lineTo(x2,y2); sx.stroke();
+        return true;
+      });
+      sraf = sparks.length ? requestAnimationFrame(sdraw) : 0;
+    }
+    document.addEventListener('click',function(e){
+      var now=performance.now();
+      for (var i=0;i<8;i++) sparks.push({x:e.clientX,y:e.clientY,a:Math.PI*2*i/8,t:now});
+      if (!sraf) sraf=requestAnimationFrame(sdraw);
+    },{passive:true});
+  }
+
+  /* ---------- DecryptedText (React Bits): characters resolve left to right ---------- */
+  function decrypt(el,speed){
+    var text=el.getAttribute('data-text')||el.textContent; el.setAttribute('data-text',text);
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label',text);
+    var U='ABCDEFGHJKLMNPQRSTUVWXYZ', L='abcdefghjkmnopqrstuvwxyz', D='0123456789', n=0, len=text.length;
+    clearInterval(el.__dt);
+    el.__dt=setInterval(function(){
+      n++; var out='';
+      for (var i=0;i<len;i++){
+        var c=text.charAt(i);
+        if (i<n || /[\s\/·.,→]/.test(c)) out+=c;
+        else { var pool=/[0-9]/.test(c)?D:(c===c.toLowerCase()?L:U); out+=pool.charAt(Math.floor(Math.random()*pool.length)); }
+      }
+      el.textContent=out;
+      if (n>=len){ clearInterval(el.__dt); el.textContent=text; }
+    },speed||42);
+  }
+
+  /* ---------- TiltedCard (React Bits): Now cards tilt toward the pointer ---------- */
+  if (hasG && canHover && !reduce){
+    Array.prototype.forEach.call(document.querySelectorAll('.now-card:not(.now-wide)'),function(card){
+      var rx=gsap.quickTo(card,'rotationX',{duration:.5,ease:'power3.out'}), ry=gsap.quickTo(card,'rotationY',{duration:.5,ease:'power3.out'}), ty=gsap.quickTo(card,'y',{duration:.5,ease:'power3.out'});
+      gsap.set(card,{transformPerspective:900});
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+        rx(-py*9); ry(px*9); ty(-4);
+      });
+      card.addEventListener('pointerleave',function(){ rx(0); ry(0); ty(0); });
+    });
+  }
+
+  /* ---------- GSAP choreography ---------- */
+  if (hasG && !reduce){
+    root.classList.add('gs');
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.SplitText) gsap.registerPlugin(SplitText);
+
+    /* SplitText (React Bits): the name rises letter by letter */
+    var lines=document.querySelectorAll('.hero h1 .ln span');
+    if (window.SplitText){
+      try{
+        var sp=new SplitText(lines,{type:'chars',charsClass:'ch',aria:'none'});
+        gsap.from(sp.chars,{yPercent:118,rotate:7,duration:1.25,ease:'power4.out',stagger:.05,delay:.1});
+      }catch(e){ gsap.from(lines,{yPercent:110,duration:1.3,ease:'power4.out',stagger:.12}); }
+    } else gsap.from(lines,{yPercent:110,duration:1.3,ease:'power4.out',stagger:.12});
+
+    /* Hero recedes as you scroll past it */
+    gsap.to('.hero h1',{scale:.93,yPercent:-5,opacity:.28,filter:'blur(5px)',transformOrigin:'0% 100%',ease:'none',
+      scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 25%',scrub:true}});
+
+    /* ScrollReveal (React Bits): the statement sharpens word by word */
+    var st=document.getElementById('statement');
+    if (st){
+      var ws=st.querySelectorAll('.w');
+      gsap.fromTo(st,{rotate:1.6},{rotate:0,ease:'none',scrollTrigger:{trigger:st,start:'top bottom',end:'top 55%',scrub:true}});
+      gsap.fromTo(ws,{opacity:.12,filter:'blur(5px)'},{opacity:1,filter:'blur(0px)',ease:'none',stagger:.06,
+        scrollTrigger:{trigger:st,start:'top 84%',end:'bottom 58%',scrub:true}});
+    }
+
+    /* DecryptedText on section labels */
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-rail h2,[data-decrypt]'),function(el){
+      ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){ decrypt(el); }});
+    });
+
+    /* Infinilearn weekly bars grow in */
+    if (document.getElementById('nwBars')){
+      var tlb=gsap.timeline({scrollTrigger:{trigger:'#nwBars',start:'top 88%',once:true}});
+      tlb.from('#nwBars i',{scaleY:0,duration:1.1,ease:'power3.out',stagger:.09})
+         .from('#nwBars b',{opacity:0,y:8,duration:.5,stagger:.09},.25)
+         .from('.nw-mark',{scaleY:0,transformOrigin:'50% 100%',opacity:0,duration:.7,ease:'power2.out'},.5);
+    }
+
+    /* Contact headline: masked line reveal */
+    var ch2=document.querySelector('.contact h2');
+    if (ch2 && window.SplitText){
+      try{
+        var cs=new SplitText(ch2,{type:'lines,words',mask:'lines',aria:'none'});
+        gsap.from(cs.words,{yPercent:110,duration:1,ease:'power4.out',stagger:.045,scrollTrigger:{trigger:ch2,start:'top 86%',once:true}});
+      }catch(e){}
+    }
+
+    /* Content emblem drifts against the scroll */
+    if (document.querySelector('.portal-emblem')) gsap.fromTo('.portal-emblem',{yPercent:7},{yPercent:-7,ease:'none',scrollTrigger:{trigger:'.portal',start:'top bottom',end:'bottom top',scrub:true}});
+
+    /* ScrollVelocity (React Bits): the company marquee speeds up and flips with the scroll */
+    var mq=document.getElementById('mqTrack');
+    if (mq && mq.children.length>1){
+      var mx=0, dirF=-1, vel=0, paused=false, half=0;
+      function measure(){ half=mq.firstElementChild.getBoundingClientRect().width; }
+      measure(); window.addEventListener('resize',measure,{passive:true}); window.addEventListener('load',measure);
+      mq.parentNode.addEventListener('pointerenter',function(){ paused=true; });
+      mq.parentNode.addEventListener('pointerleave',function(){ paused=false; });
+      var lastY=window.scrollY;
+      gsap.ticker.add(function(t,dt){
+        var raw; if (lenis) raw=lenis.velocity*60; else { var y=window.scrollY; raw=(y-lastY)/(dt/1000||.016); lastY=y; }
+        vel+=(raw-vel)*.12;
+        if (vel<-30) dirF=1; else if (vel>30) dirF=-1;
+        var base=paused?0:46;
+        mx+=dirF*(base+Math.min(Math.abs(vel)*.35,900))*(dt/1000);
+        if (half>0){ if (mx<=-half) mx+=half; else if (mx>0) mx-=half; }
+        mq.style.transform='translate3d('+mx.toFixed(2)+'px,0,0)';
+      });
+    }
+
+    window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+    /* accordions and filters change the page height */
+    var rt; document.addEventListener('click',function(e){ if (e.target.closest && e.target.closest('.xp-head,.fchip,#toggleAll,.tl-row')){ clearTimeout(rt); rt=setTimeout(function(){ ScrollTrigger.refresh(); },700); } });
+  }
+
+  /* ---------- Vanta GLOBE in the hero (lazy, desktop + WebGL only) ---------- */
+  var hf=document.querySelector('.hero-field'), vfx=null;
+  function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+  function webglOK(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } }
+  function vColors(){ return root.getAttribute('data-theme')!=='light' ? {color:0xbfe3ff,color2:0x6b7480,backgroundColor:0x09090b} : {color:0x2f6bff,color2:0x8a8f99,backgroundColor:0xedeef1}; }
+  function startVanta(){
+    if (!window.VANTA || !VANTA.GLOBE || !hf) return;
+    try{
+      var c=vColors();
+      vfx=VANTA.GLOBE({el:hf,mouseControls:true,touchControls:false,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,size:1.05,color:c.color,color2:c.color2,backgroundColor:c.backgroundColor,backgroundAlpha:0});
+      window.__vantaOn=true;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ hf.classList.add('vanta-on'); }); });
+    }catch(e){ window.__vantaOn=false; vfx=null; }
+  }
+  if (hf && !reduce && canHover && window.matchMedia('(min-width:901px)').matches && webglOK()){
+    var kick=function(){ loadScript('vendor/three.r134.min.js').then(function(){ return loadScript('vendor/vanta.globe.min.js'); }).then(startVanta).catch(function(){}); };
+    if (document.readyState==='complete') setTimeout(kick,250); else window.addEventListener('load',function(){ setTimeout(kick,250); });
+    var tb=document.getElementById('themeToggle');
+    if (tb) tb.addEventListener('click',function(){ if (!vfx) return; setTimeout(function(){ try{ vfx.destroy(); }catch(e){} vfx=null; hf.classList.remove('vanta-on'); startVanta(); },60); });
   }
 })();
 </script>
