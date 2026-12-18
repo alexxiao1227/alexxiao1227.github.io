@@ -6,7 +6,7 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R] >>
 endobj
 4 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -15,11 +15,10 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 7432 >>
+<< /Length 7740 >>
 stream
 BT /F2 20.00 Tf 1 0 0 1 251.92 742.00 Tm (ALEX XIAO) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 192.63 726.40 Tm (Berkeley, CA | \(669\) 207-7781 | alexxiao1227@gmail.com) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 187.22 715.93 Tm (linkedin.com/in/alex-xiao-a17375232 | alexxiao1227.github.io) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 70.26 726.40 Tm (Berkeley, CA | \(669\) 207-7781 | alexxiao1227@gmail.com | linkedin.com/in/alex-xiao-a17375232 | alexxiao1227.github.io) Tj ET
 BT /F2 10.00 Tf 1 0 0 1 33.00 690.26 Tm (EDUCATION) Tj ET
 0.5 w 33 687.36 m 579 687.36 l S
 BT /F2 9.40 Tf 1 0 0 1 33.00 670.96 Tm (University of California, Berkeley) Tj ET
@@ -89,19 +88,39 @@ BT /F1 8.80 Tf 1 0 0 1 33.00 79.67 Tm (Technical: Python \(Pandas, NumPy\), SQL,
 BT /F1 8.80 Tf 1 0 0 1 33.00 69.20 Tm (agent prototyping, Git/GitHub) Tj ET
 BT /F1 8.80 Tf 1 0 0 1 33.00 54.73 Tm (Certifications: Salesforce Agentblazer Champion; Anthropic Building with the Claude API, Claude Code in Action; Google Project) Tj ET
 BT /F1 8.80 Tf 1 0 0 1 33.00 44.26 Tm (Management | Fluent in Mandarin) Tj ET
+BT /F1 8.8 Tf 1 0 0 1 211 714 Tm (Interactive projects:) Tj ET
+q 0.035 0.24 0.45 rg 0.035 0.24 0.45 RG BT /F2 8.8 Tf 1 0 0 1 299 714 Tm (Seatline) Tj ET 0.4 w 299 712.6 m 333 712.6 l S Q
+BT /F1 8.8 Tf 1 0 0 1 344 714 Tm (|) Tj ET
+q 0.035 0.24 0.45 rg 0.035 0.24 0.45 RG BT /F2 8.8 Tf 1 0 0 1 357 714 Tm (Beamline) Tj ET 0.4 w 357 712.6 m 396 712.6 l S Q
 endstream
 endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [299 712 333 724] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/seatline.html) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [357 712 396 724] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/beamline.html) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [454 724.4 542 736.4] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [306 724.4 449 736.4] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/alex-xiao-a17375232/) >> >>
+endobj
 xref
-0 7
+0 11
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000251 00000 n 
-0000000348 00000 n 
-0000000450 00000 n 
+0000000286 00000 n 
+0000000383 00000 n 
+0000000485 00000 n 
+0000008276 00000 n 
+0000008434 00000 n 
+0000008592 00000 n 
+0000008741 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 11 /Root 1 0 R >>
 startxref
-7934
+8908
 %%EOF
