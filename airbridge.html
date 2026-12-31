@@ -1123,7 +1123,7 @@ dialog p {
           ><svg width="33" height="29" viewBox="0 0 34 28">
             <path fill="currentColor" d="M0 26 14 2h7L7 26zm11 0L23 6l4 7-8 13zm12 0 6-10 5 10z" /></svg
           >Airbridge</a
-        ><span class="sep"></span><a class="dim sub" style="text-decoration:none" href="./#airbridge">Alex Xiao / Projects</a>
+        ><span class="sep"></span><a class="dim sub" style="text-decoration:none" href="index.html#airbridge">Alex Xiao / Projects</a>
         <div class="spacer"></div>
         <button id="model">Method</button><button id="saved">Plans <span id="counter"></span></button
         ><button id="import" class="outline">Import CSV</button>
@@ -1231,7 +1231,7 @@ dialog p {
           <div id="compare"></div>
         </div>
       </section>
-      <footer><div><a style="color:var(--a);text-decoration:none" href="./#airbridge">← Alex Xiao’s portfolio</a><br><span id="foot"></span></div><button id="restart">Reset example</button></footer>
+      <footer><div><a style="color:var(--a);text-decoration:none" href="index.html#airbridge">← Alex Xiao’s portfolio</a><br><span id="foot"></span></div><button id="restart">Reset example</button></footer>
     </main>
     <dialog id="modal" aria-labelledby="mtitle">
       <div class="modalbar">
@@ -2364,6 +2364,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 draw();
+if(new URLSearchParams(location.search).get('budget')==='0') setBudget(0);
 readLog();
 
 </script>
