@@ -1,0 +1,2371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101416" />
+    <title>Airbridge | Freight optimization by Alex Xiao</title><meta name="description" content="Which orders should go by air? Compare 512 shipping plans for a simulated build of 1,200 drive inverters. Change the budget or test a supplier delay."><meta name="author" content="Alex Xiao"><link rel="canonical" href="https://alexxiao1227.github.io/airbridge.html"><link rel="icon" href="avatar.jpg"><meta property="og:type" content="website"><meta property="og:title" content="Airbridge | Freight optimization by Alex Xiao"><meta property="og:description" content="Which orders should go by air? Compare 512 shipping plans for a simulated build of 1,200 drive inverters. Change the budget or test a supplier delay."><meta property="og:url" content="https://alexxiao1227.github.io/airbridge.html"><meta property="og:image" content="https://alexxiao1227.github.io/airbridge-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alexxiao1227.github.io/airbridge-preview.jpg">
+    <style>:root {
+  color-scheme: dark;
+  --bg: #0e1214;
+  --panel: #151a1d;
+  --rule: #30383c;
+  --dim: #a7b2b8;
+  --ink: #f3f6f4;
+  --a: #c0f58b;
+  --warm: #ffc48e;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+header {
+  border-bottom: 1px solid var(--rule);
+}
+nav,
+main {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+nav,
+.actions,
+.word,
+.labelrow,
+.head,
+.facts,
+#plothead,
+.axis,
+footer,
+.modalbar,
+.budgetbox,
+.readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  min-height: 72px;
+  gap: 20px;
+}
+.word {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: -0.9px;
+  gap: 10px;
+}
+.word svg,
+.accent,
+#delta b,
+#counter {
+  color: var(--a);
+}
+.sep {
+  height: 20px;
+  width: 1px;
+  background: var(--rule);
+}
+.spacer {
+  flex: 1;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 0.17s,
+    background 0.17s;
+}
+button:hover,
+.layer:focus {
+  color: var(--a);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+svg [tabindex]:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+.outline,
+.primary {
+  border-radius: 7px;
+  padding: 0 17px;
+  border: 1px solid #424c50;
+}
+.primary {
+  background: var(--a);
+  color: #13220c;
+  font-weight: 600;
+  border-color: var(--a);
+}
+.primary:hover {
+  background: #d6ffac;
+  color: #111;
+}
+.primary span {
+  margin-left: 15px;
+}
+.outline:hover {
+  background: #232b2f;
+}
+.head,
+.labelrow,
+#plothead,
+footer,
+.modalbar,
+.axis {
+  justify-content: space-between;
+}
+.head {
+  margin: 34px 0 26px;
+}
+.eyebrow,
+small,
+.axis {
+  font: 11px/1.45 var(--mono);
+  letter-spacing: 0.075em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--a);
+}
+h1 {
+  font-size: clamp(34px, 3.25vw, 48px);
+  letter-spacing: -0.052em;
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 6px 0 9px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+#spec,
+.dim,
+.tiny,
+#delta,
+#foot,
+.axis,
+.budgetbox,
+label {
+  color: var(--dim);
+}
+#spec {
+  font-size: 15px;
+  line-height: 1.5;
+}
+#spec i {
+  padding: 0 10px;
+  color: #627177;
+  font-style: normal;
+}
+.workspace {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  overflow: hidden;
+}
+.fig,
+.planner {
+  padding: 22px 30px 25px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fig {
+  background: radial-gradient(ellipse at 38% 49%, #222b2e, #121719 70%);
+  border-right: 1px solid var(--rule);
+}
+.labelrow {
+  min-height: 44px;
+}
+.tiny,
+#foot,
+#delta,
+#tip,
+#explain {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tiny button,
+#clear {
+  font-size: 13px;
+  color: var(--a);
+}
+#assembly {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-height: 425px;
+  overflow: visible;
+}
+.layer {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.mesh {
+  transition:
+    transform 0.21s,
+    opacity 0.21s;
+}
+.layer:hover .mesh,
+.layer:focus .mesh {
+  transform: translateY(-5px);
+  opacity: 1;
+}
+.layer text {
+  font-family: var(--mono);
+  letter-spacing: -0.04em;
+}
+.layer text:first-of-type {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+#cap {
+  color: #bfcbcd;
+}
+select {
+  margin-left: 6px;
+  background: var(--panel);
+  color: #eef3ef;
+  border: 1px solid #3c4648;
+  border-radius: 6px;
+  padding: 0 9px;
+  min-height: 44px;
+  font-size: 14px;
+}
+#what {
+  color: #c5cece;
+  font-size: 16px;
+}
+.readout {
+  gap: 14px;
+  align-items: baseline;
+  margin: 9px 0 4px;
+}
+#expected {
+  font-size: clamp(56px, 5.8vw, 88px);
+  line-height: 1.07;
+  font-weight: 450;
+  letter-spacing: -0.067em;
+}
+#target {
+  font-size: 21px;
+  color: var(--dim);
+  letter-spacing: -0.03em;
+}
+#delta b {
+  font-weight: 500;
+}
+.facts {
+  margin: 22px 0 16px;
+  align-items: stretch;
+  gap: 8px;
+  justify-content: space-between;
+  border-block: 1px solid var(--rule);
+  padding: 19px 0;
+}
+.facts small {
+  display: block;
+  letter-spacing: 0;
+  font: 14px/1.4 inherit;
+  text-transform: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+.facts strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.budgetbox {
+  gap: 4px;
+  font-size: 14px;
+}
+input,
+textarea {
+  border: 1px solid #495254;
+  background: #101618;
+  padding: 10px;
+  border-radius: 6px;
+  min-height: 44px;
+  font-size: 16px;
+  max-width: 100%;
+  min-width: 0;
+}
+#cash {
+  width: 102px;
+  text-align: right;
+  color: var(--a);
+  font: 16px var(--mono);
+  padding: 6px;
+}
+input[type='number'] {
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.chart {
+  margin-top: 8px;
+  height: 114px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#graph {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  font: 11px var(--mono);
+}
+#budget {
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  margin: -10px -2px -8px;
+  width: calc(100% + 4px);
+  cursor: ew-resize;
+  accent-color: var(--a);
+}
+#budget::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--a) var(--pct), #424c50 var(--pct));
+  height: 3px;
+}
+#budget::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--a);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin-top: -6px;
+  box-shadow: 0 0 0 4px #b6f98a22;
+}
+#budget::-moz-range-track {
+  background: #424c50;
+  height: 3px;
+}
+#budget::-moz-range-thumb {
+  background: var(--a);
+}
+.axis {
+  letter-spacing: 0;
+}
+#tip {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  color: #bfcacc;
+  margin-top: 5px;
+}
+#tip button {
+  color: var(--a);
+  text-align: left;
+  padding: 0;
+  font-size: 14px;
+}
+.orders {
+  margin-top: 36px;
+}
+.orders h2 {
+  font-size: 26px;
+  margin-top: 5px;
+}
+#explain {
+  color: #bec7cb;
+  margin: 14px 0 17px;
+  max-width: 850px;
+}
+.warn,
+#error {
+  color: var(--warm);
+}
+.labelrow .eyebrow {
+  font-size: 11px;
+}
+.decision {
+  display: grid;
+  grid-template-columns: 1.1fr 1.15fr 0.75fr 1fr 1fr 0.72fr 0.78fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+  min-height: 70px;
+}
+.decision > div {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.decision.active {
+  background: #bdff840a;
+}
+.decision.active .status {
+  color: var(--a);
+}
+.decision.headings {
+  min-height: 45px;
+  color: var(--dim);
+  font: 12px var(--mono);
+  border-top: 1px solid var(--rule);
+}
+.minor {
+  font-size: 13px;
+  color: var(--dim);
+}
+.status {
+  border: 1px solid #424b4f;
+  border-radius: 5px;
+  white-space: nowrap;
+  min-width: 78px;
+  padding: 0 10px;
+}
+.active .status {
+  background: #b9f88b0b;
+  border-color: #9cc77780;
+}
+.status:before {
+  content: '+';
+  margin-right: 7px;
+}
+.active .status:before {
+  content: '✓';
+}
+.mini {
+  display: none;
+}
+.rowlabel {
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: #53605e;
+  text-underline-offset: 4px;
+  display: block;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#filter:empty {
+  display: none;
+}
+#filter button {
+  color: var(--a);
+}
+.comparison {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 52px;
+  margin: 48px 0;
+}
+.comparison p,
+dialog p {
+  line-height: 1.55;
+  margin: 11px 0;
+  color: #bdc6c9;
+}
+.comparison p {
+  max-width: 400px;
+}
+.cRow {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  gap: 6px;
+  font-size: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cRow span:not(:first-child) {
+  text-align: right;
+}
+.cRow:first-child {
+  font-size: 13px;
+  color: var(--dim);
+}
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 32px;
+}
+footer button {
+  flex-shrink: 0;
+}
+dialog {
+  position: fixed;
+  color: var(--ink);
+  border: 1px solid #434b4d;
+  background: #191f21;
+  border-radius: 12px;
+  width: min(610px, 95vw);
+  padding: 0 26px 24px;
+  max-height: 89dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #05090bbe;
+  backdrop-filter: blur(4px);
+}
+.modalbar {
+  padding: 15px 0 10px;
+  position: sticky;
+  top: 0;
+  background: #191f21;
+  border-bottom: 1px solid #394143;
+  margin-bottom: 16px;
+}
+#close {
+  font-size: 25px;
+  min-width: 44px;
+}
+dialog label {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: 14px;
+}
+dialog input,
+textarea {
+  width: 100%;
+  margin: 6px 0;
+}
+dialog textarea {
+  font: 13px/1.5 var(--mono);
+  resize: vertical;
+  min-height: 135px;
+}
+dialog .actions {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+dialog h3 {
+  margin-top: 20px;
+  font-weight: 600;
+}
+dialog p {
+  font-size: 15px;
+}
+#error {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+#note:not(:empty) {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: #e4eadf;
+  color: #112210;
+  border-radius: 6px;
+  padding: 14px 18px;
+  box-shadow: 0 12px 32px #0006;
+}
+.savedrow {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.savedrow button {
+  color: var(--a);
+}
+.mono {
+  font-family: var(--mono);
+}
+.numrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#pane pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #111618;
+  color: var(--a);
+  font: 13px/1.6 var(--mono);
+}
+@media (max-width: 1010px) {
+  .fig,
+  .planner {
+    padding: 17px;
+  }
+  .workspace {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+  .planner .labelrow {
+    flex-wrap: wrap;
+  }
+  .facts small {
+    font-size: 13px;
+  }
+  .decision {
+    gap: 8px;
+    padding: 10px 4px;
+    font-size: 14px;
+  }
+  .decision.headings {
+    font-size: 11px;
+  }
+  .sub,
+  .sep {
+    display: none;
+  }
+  .comparison {
+    gap: 22px;
+  }
+  .fact strong {
+    font-size: 24px;
+  }
+  .tiny select {
+    max-width: 148px;
+  }
+}
+@media (max-width: 820px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .planner {
+    grid-row: 1;
+    padding: 22px;
+  }
+  .fig {
+    border-right: 0;
+    border-top: 1px solid var(--rule);
+    padding: 22px;
+  }
+  #assembly {
+    max-height: 370px;
+  }
+  .comparison {
+    grid-template-columns: auto;
+    gap: 6px;
+  }
+  .comparison p {
+    max-width: none;
+  }
+  .decision {
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 12px;
+    gap: 10px 12px;
+  }
+  .decision > div:first-child {
+    grid-column: span 2;
+  }
+  .decision .end {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+  .decision.headings {
+    display: none;
+  }
+  .mini {
+    display: block;
+    color: var(--dim);
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .orders > .labelrow {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .decision > div:nth-child(2) {
+    grid-column: span 2;
+  }
+  .decision > div:nth-child(6) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .status {
+    width: 100%;
+  }
+  #table {
+    border-top: 1px solid var(--rule);
+  }
+  .orders {
+    margin-top: 28px;
+  }
+  #expected {
+    font-size: 68px;
+  }
+  .rowlabel {
+    display: inline;
+    min-height: 34px;
+  }
+  .facts strong {
+    font-size: 24px;
+  }
+  .comparison {
+    margin: 30px 0;
+  }
+}
+@media (max-width: 570px) {
+  nav,
+  main {
+    width: 92%;
+  }
+  nav {
+    gap: 9px;
+    min-height: 62px;
+  }
+  .word {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .word svg {
+    width: 23px;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 0 2px;
+  }
+  nav .outline {
+    padding: 0 8px;
+  }
+  #counter {
+    display: none;
+  }
+  #import {
+    white-space: nowrap;
+  }
+  .head {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 21px 0 16px;
+  }
+  .head .actions,
+  .orders > .labelrow .actions {
+    width: 100%;
+    gap: 9px;
+  }
+  .head button,
+  .orders > .labelrow button {
+    flex: 1;
+    padding: 0 6px;
+  }
+  .fig,
+  .planner {
+    padding: 15px;
+  }
+  #what {
+    font-size: 15px;
+  }
+  .planner .tiny {
+    font-size: 0;
+  }
+  .planner .labelrow {
+    gap: 3px;
+  }
+  .tiny select {
+    margin-left: 0;
+    max-width: 146px;
+    font-size: 14px;
+  }
+  .readout {
+    gap: 8px;
+  }
+  #expected {
+    font-size: 57px;
+  }
+  #target {
+    font-size: 18px;
+  }
+  .facts {
+    margin: 16px 0;
+    padding: 14px 0;
+    display: grid;
+    grid-template-columns: 1.18fr 1fr 0.85fr;
+  }
+  .facts small {
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .facts strong {
+    font-size: 21px;
+  }
+  #delta,
+  .tiny,
+  #tip,
+  #tip button {
+    font-size: 13px;
+  }
+  #plothead {
+    gap: 5px;
+  }
+  #plothead h3 {
+    font-size: 14px;
+    max-width: 135px;
+  }
+  #cash {
+    width: 81px;
+  }
+  .budgetbox {
+    font-size: 13px;
+  }
+  .chart {
+    height: 94px;
+  }
+  .labelrow {
+    gap: 12px;
+  }
+  #assembly {
+    margin: 12px auto;
+  }
+  .cRow {
+    font-size: 13px;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  }
+  .cRow:first-child {
+    font-size: 11px;
+  }
+  #foot {
+    font-size: 12px;
+  }
+  dialog {
+    padding: 0 16px 16px;
+  }
+  #spec {
+    font-size: 14px;
+  }
+  #spec i {
+    padding: 0 5px;
+  }
+  .numrow {
+    gap: 6px;
+  }
+  .orders h2 {
+    font-size: 23px;
+  }
+  .decision {
+    padding: 11px 6px;
+  }
+  .axis {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .word {
+    font-size: 16px;
+  }
+  .word svg {
+    display: none;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  #expected {
+    font-size: 47px;
+  }
+  #target {
+    font-size: 15px;
+  }
+  .facts strong {
+    font-size: 19px;
+  }
+  .planner,
+  .fig {
+    padding: 12px;
+  }
+  .tiny select {
+    max-width: 126px;
+  }
+  .numrow {
+    grid-template-columns: 1fr;
+  }
+  .status {
+    min-width: 68px;
+    padding: 0 6px;
+  }
+  #cash {
+    width: 76px;
+  }
+  .decision {
+    gap: 7px;
+  }
+  .minor {
+    font-size: 12px;
+  }
+  .cRow {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.risk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.risk strong {
+  font-weight: 500;
+  margin-right: 18px;
+}
+.risk span {
+  color: var(--dim);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.risk > div {
+  line-height: 1.6;
+}
+.risk button {
+  flex-shrink: 0;
+}
+.risk.active span {
+  color: var(--warm);
+}
+#stressform select {
+  display: block;
+  margin: 6px 0;
+  width: 100%;
+  font-size: 16px;
+}
+#stressview {
+  min-height: 165px;
+}
+#stressview .cRow {
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+}
+#stressview p {
+  overflow-wrap: anywhere;
+}
+#budget {
+  border: 0;
+}
+#note {
+  pointer-events: none;
+}
+.fig #clear:disabled {
+  opacity: 1;
+  color: var(--dim);
+}
+.head > div:first-child {
+  min-width: 0;
+}
+.head .actions {
+  flex-shrink: 0;
+}
+.head .actions button {
+  white-space: nowrap;
+}
+#explain,
+.planner,
+#cap,
+.labelrow,
+#pane {
+  overflow-wrap: anywhere;
+}
+#error:not(:empty) {
+  position: sticky;
+  bottom: 0;
+  background: #191f21;
+  padding: 12px 0;
+}
+@media (max-width: 820px) {
+  .rowlabel {
+    min-height: 44px;
+  }
+  .risk strong,
+  .risk span {
+    display: block;
+  }
+  .risk strong {
+    font-size: 15px;
+    margin: 0;
+  }
+  .risk span {
+    font-size: 13px;
+  }
+  .risk button {
+    padding: 0 12px;
+  }
+  .decision > div:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .decision > div:nth-child(4) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .decision > div:nth-child(5) {
+    grid-column: 3;
+    grid-row: 3;
+  }
+}
+@media (max-width: 570px) {
+  .risk {
+    gap: 8px;
+  }
+  .risk strong {
+    font-size: 14px;
+  }
+  .risk button {
+    padding: 0 9px;
+  }
+  .tiny select {
+    font-size: 16px;
+  }
+  .facts > div {
+    min-width: 0;
+  }
+  .facts strong {
+    font-size: clamp(16px, 5.1vw, 21px);
+    overflow-wrap: anywhere;
+  }
+  .readout {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  #expected {
+    font-size: clamp(39px, 13vw, 57px);
+  }
+  #spec {
+    line-height: 1.8;
+  }
+}
+@media (max-width: 1010px) {
+  #graph text {
+    font-size: 14px;
+  }
+}
+@media (max-width: 570px) {
+  #graph text {
+    font-size: 16px;
+  }
+  .layer text:first-of-type {
+    font-size: 18px;
+  }
+  .layer text:last-of-type {
+    font-size: 16px;
+  }
+  .facts small {
+    line-height: 1.25;
+  }
+  .facts {
+    gap: 10px;
+  }
+  #assembly {
+    width: 104%;
+    margin-left: -2%;
+  }
+}
+@media (max-width: 370px) {
+  .tiny select {
+    font-size: 14px;
+  }
+  .planner .labelrow {
+    gap: 2px;
+  }
+  #what {
+    font-size: 14px;
+  }
+}
+@media(max-width:370px){.tiny select{max-width:145px;width:140px;padding:0 5px}.planner .labelrow{flex-wrap:wrap}#what{font-size:14px}.layer text:first-of-type{font-size:17px}}
+</style>
+  </head>
+  <body id="top">
+    <header>
+      <nav>
+        <a class="word" href="#top" aria-label="Airbridge home"
+          ><svg width="33" height="29" viewBox="0 0 34 28">
+            <path fill="currentColor" d="M0 26 14 2h7L7 26zm11 0L23 6l4 7-8 13zm12 0 6-10 5 10z" /></svg
+          >Airbridge</a
+        ><span class="sep"></span><a class="dim sub" style="text-decoration:none" href="./#airbridge">Alex Xiao / Projects</a>
+        <div class="spacer"></div>
+        <button id="model">Method</button><button id="saved">Plans <span id="counter"></span></button
+        ><button id="import" class="outline">Import CSV</button>
+      </nav>
+    </header>
+    <main>
+      <div class="head">
+        <div>
+          <div class="eyebrow" id="origin">Synthetic example</div>
+          <h1 id="name">Drive inverter</h1>
+          <div id="spec"></div>
+        </div>
+        <div class="actions">
+          <button id="edit" class="outline">Edit build</button
+          ><button id="save" class="primary">Save plan <span>↗</span></button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="fig">
+          <div class="labelrow">
+            <h2>Parts at risk</h2>
+            <button id="clear">All parts</button>
+          </div>
+          <div class="dim tiny">Chance of enough stock for the full build</div>
+          <svg
+            id="assembly"
+            viewBox="0 0 530 468"
+            aria-label="Exploded assembly. Select a component to filter orders."
+          ></svg>
+          <div id="cap" class="tiny"></div>
+        </section>
+        <section class="planner">
+          <div class="labelrow">
+            <h2 id="what">Expected output</h2>
+            <label class="tiny"
+              >Optimize for
+              <select id="objective" aria-label="Optimization goal">
+                <option value="units">Expected units</option>
+                <option value="target">Full build</option>
+              </select></label
+            >
+          </div>
+          <div class="readout" aria-live="polite">
+            <strong id="expected"></strong><span id="target"></span>
+          </div>
+          <div id="delta"></div>
+          <div class="facts">
+            <div><small>Full build probability</small><strong id="hit"></strong></div>
+            <div><small>Extra freight cost</small><strong id="cost"></strong></div>
+            <div><small>Orders by air</small><strong id="count"></strong></div>
+          </div>
+          <div id="plothead">
+            <h3 id="ylabel">Best output by budget</h3>
+            <div class="budgetbox">
+              <label for="cash">Budget $</label
+              ><input
+                id="cash"
+                aria-label="Budget in dollars"
+                inputmode="numeric"
+                type="number"
+                min="0"
+                step="1"
+              />
+            </div>
+          </div>
+          <div class="chart">
+            <svg
+              id="graph"
+              viewBox="0 0 500 118"
+              preserveAspectRatio="none"
+              aria-label="Maximum achievable output at each budget"
+            ></svg>
+          </div>
+          <input type="range" id="budget" aria-label="Freight budget in dollars" min="0" step="1" />
+          <div class="axis"><span>$0</span><span id="axisend"></span></div>
+          <div id="tip"></div>
+        </section>
+      </div>
+      <section class="risk">
+        <div><strong id="floor"></strong><span id="riskdesc"></span></div>
+        <button id="stress" class="outline">Stress test</button>
+      </section>
+      <section class="orders">
+        <div class="labelrow">
+          <div>
+            <div class="eyebrow" id="planmode"></div>
+            <h2>Freight decisions</h2>
+          </div>
+          <div class="actions">
+            <button id="reset" class="outline">Use optimal plan</button
+            ><button id="export" class="outline">Export CSV ↓</button>
+          </div>
+        </div>
+        <p id="explain"></p>
+        <div id="filter"></div>
+        <div id="table"></div>
+        <div class="comparison">
+          <div>
+            <h2>Compare strategies</h2>
+            <p class="dim">
+              Same inventory and deadline. The rush-first rule upgrades the orders with the latest
+              quoted arrival first, skipping those that exceed the remaining budget.
+            </p>
+          </div>
+          <div id="compare"></div>
+        </div>
+      </section>
+      <footer><div><a style="color:var(--a);text-decoration:none" href="./#airbridge">← Alex Xiao’s portfolio</a><br><span id="foot"></span></div><button id="restart">Reset example</button></footer>
+    </main>
+    <dialog id="modal" aria-labelledby="mtitle">
+      <div class="modalbar">
+        <h2 id="mtitle"></h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="pane"></div>
+      <div id="error" role="alert"></div>
+    </dialog>
+    <div id="note" role="status"></div>
+    <script>
+/* Airbridge. Dollars, parts and days are integer units. No network calls. */
+(function (root) {
+  'use strict';
+  const cols =
+    'po,part,supplier,stock,per_build,quantity,standard_days,air_days,air_cost,late_pct'.split(',');
+  const sample = `po,part,supplier,stock,per_build,quantity,standard_days,air_days,air_cost,late_pct
+PO-401,Enclosure,Hill Cast,820,1,240,7,3,1700,18
+PO-402,Enclosure,Meridian,820,1,180,5,2,950,10
+PO-403,Busbar,North Copper,1460,2,680,9,4,2400,27
+PO-404,Busbar,Meridian,1460,2,400,6,2,1350,14
+PO-405,Control board,Vector Circuits,620,1,360,8,3,2850,22
+PO-406,Control board,Arbor Labs,620,1,260,7,4,1950,24
+PO-407,Control board,Crest,620,1,160,10,5,1150,32
+PO-408,Cold plate,Harbor Alloy,870,1,260,8,3,2000,26
+PO-409,Cold plate,Hill Cast,870,1,140,5,2,850,12`;
+  const config = {
+    name: 'Drive inverter',
+    target: 1200,
+    days: 7,
+    budget: 7500,
+    objective: 'units',
+    csv: sample,
+    history: '',
+    shock: null,
+  };
+  function fail(s) {
+    throw new Error(s);
+  }
+  function number(val, min, max, label) {
+    if (!/^\d+$/.test(String(val)) || +val < min || +val > max)
+      fail(`${label}: use a whole number from ${min} to ${max}.`);
+    return +val;
+  }
+  function rows(csv, header, limit) {
+    if (typeof csv !== 'string' || csv.length > 450000) fail('CSV must be under 450,000 characters.');
+    const raw = csv
+      .replace(/^\uFEFF/, '')
+      .trim()
+      .split(/\r?\n/)
+      .filter((x) => x.trim());
+    if (raw.length < 2 || raw.length > limit + 1) fail(`Use 1 to ${limit} data rows, plus a header.`);
+    function fields(line) {
+      let out = [],
+        value = '',
+        inside = false,
+        ended = false;
+      for (let i = 0; i < line.length; i++) {
+        let ch = line[i];
+        if (inside) {
+          if (ch === '"') {
+            if (line[i + 1] === '"') {
+              value += '"';
+              i++;
+            } else {
+              inside = false;
+              ended = true;
+            }
+          } else value += ch;
+        } else if (ch === ',') {
+          out.push(value.trim());
+          value = '';
+          ended = false;
+        } else if (ch === '"' && !value && !ended) inside = true;
+        else if (ch === '"' || (ended && !/\s/.test(ch)))
+          fail('Malformed CSV quotes. Use one record per line.');
+        else value += ch;
+      }
+      if (inside) fail('Unclosed CSV quote.');
+      out.push(value.trim());
+      return out;
+    }
+    let head = fields(raw.shift());
+    if (head.length !== header.length || !header.every((k) => head.includes(k)))
+      fail('Expected columns: ' + header.join(', '));
+    return raw.map((line, i) => {
+      const cells = fields(line);
+      if (cells.length !== head.length) fail('Wrong number of columns on row ' + (i + 2));
+      return Object.fromEntries(head.map((k, j) => [k, cells[j]]));
+    });
+  }
+  function parse(csv) {
+    const all = rows(csv, cols, 14),
+      seen = new Set(),
+      groups = new Map();
+    all.forEach((r, i) => {
+      const row = `Row ${i + 2}`;
+      for (const k of cols.slice(0, 3)) {
+        if (!r[k] || r[k].length > 42 || /^[=+@-]|[\x00-\x1f]/.test(r[k]))
+          fail(row + ': invalid ' + k + ' (1–42 characters; no formula prefixes).');
+      }
+      const key = r.po.toLowerCase();
+      if (seen.has(key)) fail('Duplicate PO: ' + r.po);
+      seen.add(key);
+      for (let k of cols.slice(3))
+        r[k] = number(
+          r[k],
+          ['per_build', 'quantity', 'air_cost'].includes(k) ? 1 : 0,
+          k === 'late_pct' ? 100 : k.endsWith('days') ? 365 : k === 'per_build' ? 1000 : 1000000,
+          row + ' ' + k,
+        );
+      if (r.air_days >= r.standard_days) fail(row + ': air must be faster than standard.');
+      let g = groups.get(r.part);
+      if (!g) groups.set(r.part, (g = { name: r.part, stock: r.stock, use: r.per_build, ids: [] }));
+      if (g.stock !== r.stock || g.use !== r.per_build)
+        fail('Inconsistent stock or per_build for ' + r.part + '. Stock is counted once per part.');
+      g.ids.push(i);
+      if (g.ids.length > 6) fail('At most 6 orders per part.');
+    });
+    if (groups.size > 6) fail('Up to six unique parts per build.');
+    return { orders: all, parts: [...groups.values()] };
+  }
+  const sigmoid = (x) => 1 / (1 + Math.exp(-x)),
+    clamp = (v, min, max) => Math.max(min, Math.min(v, max));
+  const feat = (slack, late) => [1, clamp(slack, -6, 6) / 3, (late - 20) / 20];
+  function history() {
+    let s = 753;
+    const rand = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
+    let lines = ['slack_days,late_pct,on_time'];
+    for (let i = 0; i < 2400; i++) {
+      const a = Math.floor(rand() * 13) - 6,
+        l = Math.floor(rand() * 56);
+      let p = sigmoid(0.45 + 1.04 * a - 0.044 * (l - 20));
+      lines.push([a, l, Number(rand() < p)].join(','));
+    }
+    return lines.join('\n');
+  }
+  const demoHistory = history();
+  let cache;
+  function fit(input) {
+    if (input === demoHistory) input = '';
+    if (cache && input === cache.input) return cache.model;
+    let data = rows(input || demoHistory, ['slack_days', 'late_pct', 'on_time'], 10000).map((r, i) => {
+      if (!/^-?\d+$/.test(r.slack_days) || Math.abs(+r.slack_days) > 365)
+        fail('Invalid history slack_days at row ' + (i + 2));
+      return [
+        ...feat(+r.slack_days, number(r.late_pct, 0, 100, 'late_pct')),
+        number(r.on_time, 0, 1, 'on_time'),
+      ];
+    });
+    if (data.length < 100) fail('Provide at least 100 shipment outcomes, oldest first.');
+    let n = Math.floor(data.length * 0.8),
+      train = data.slice(0, n),
+      test = data.slice(n),
+      avg = train.reduce((a, r) => a + r[3], 0) / n;
+    if (avg === 0 || avg === 1) fail('Training rows need both late and on-time deliveries.');
+    // Projected gradient descent: more slack cannot hurt, higher historical lateness cannot help.
+    let b = [0, 0, 0];
+    for (let iter = 0; iter < 220; iter++) {
+      let g = [0, 0, 0];
+      for (const r of train) {
+        let e = sigmoid(b[0] + b[1] * r[1] + b[2] * r[2]) - r[3];
+        g[0] += e;
+        g[1] += e * r[1];
+        g[2] += e * r[2];
+      }
+      for (let k = 0; k < 3; k++) b[k] -= 0.95 * (g[k] / n + (k ? 0.002 * b[k] : 0));
+      b[1] = Math.max(0, b[1]);
+      b[2] = Math.min(0, b[2]);
+    }
+    function predict(slack, late) {
+      const r = feat(slack, late);
+      return sigmoid(b[0] + b[1] * r[1] + b[2] * r[2]);
+    }
+    const loss = (fn) => test.reduce((a, r) => a + (fn(r) - r[3]) ** 2, 0) / test.length;
+    const model = {
+      b,
+      n,
+      holdout: test.length,
+      base: loss(() => avg),
+      score: loss((r) => predict(r[1] * 3, r[2] * 20 + 20)),
+      predict,
+      synthetic: !input,
+    };
+    cache = { input, model };
+    return model;
+  }
+  function validate(c) {
+    if (
+      !c ||
+      typeof c.name !== 'string' ||
+      !c.name.trim() ||
+      c.name.length > 60 ||
+      /^[=+@-]/.test(c.name.trim())
+    )
+      fail('Enter a build name (1–60 characters).');
+    for (const [key, min, max] of [
+      ['target', 1, 1000000],
+      ['budget', 0, 14000000],
+      ['days', 0, 365],
+    ])
+      number(c[key], min, max, key);
+    if (!['units', 'target'].includes(c.objective)) fail('Invalid objective.');
+    if (typeof c.history !== 'string') fail('Invalid history.');
+  }
+  function conditional(c, shock = null) {
+    let { orders, parts } = parse(c.csv);
+    const target = +c.target;
+    const model = fit(c.history);
+    let stops = new Set([0, target]);
+    orders.forEach((o) => {
+      const days = c.days - (shock?.supplier === o.supplier ? shock.delay : 0);
+      o.std = model.predict(days - o.standard_days, o.late_pct);
+      o.air = model.predict(days - o.air_days, o.late_pct);
+    });
+    // For each component, precompute distributions for all freight choices and whole-PO arrivals.
+    for (let g of parts) {
+      const width = 1 << g.ids.length;
+      g.options = [];
+      for (let mask = 0; mask < width; mask++) {
+        let cost = 0,
+          bits = 0,
+          dist = new Map([[g.stock, 1]]);
+        g.ids.forEach((id, j) => {
+          const o = orders[id],
+            air = (mask >> j) & 1,
+            p = air ? o.air : o.std;
+          if (air) {
+            cost += o.air_cost;
+            bits |= 1 << id;
+          }
+          let next = new Map();
+          for (const [s, v] of dist) {
+            next.set(s, (next.get(s) || 0) + v * (1 - p));
+            next.set(s + o.quantity, (next.get(s + o.quantity) || 0) + v * p);
+          }
+          dist = next;
+        });
+        const outcomes = Array.from(dist, ([s, p]) => [Math.min(target, Math.floor(s / g.use)), p]);
+        for (let [q] of outcomes) stops.add(q);
+        g.options.push({ bits, cost, outcomes });
+      }
+    }
+    const x = [...stops].sort((a, b) => a - b);
+    for (let g of parts)
+      for (let op of g.options) {
+        op.tail = x.map((k) =>
+          Math.floor(g.stock / g.use) >= k
+            ? 1
+            : clamp(
+                op.outcomes.reduce((s, [q, p]) => s + (q >= k ? p : 0), 0),
+                0,
+                1,
+              ),
+        );
+        op.mean = op.outcomes.reduce((s, [q, p]) => s + q * p, 0);
+        op.hit = op.tail.at(-1);
+      }
+    const plans = [];
+    function walk(i, bits, cost, tail) {
+      if (i === parts.length) {
+        let mean = 0;
+        for (let k = 1; k < x.length; k++) mean += tail[k] * (x[k] - x[k - 1]);
+        plans[bits] = { bits, cost, mean, hit: tail.at(-1) };
+        return;
+      }
+      for (let op of parts[i].options)
+        walk(
+          i + 1,
+          bits | op.bits,
+          cost + op.cost,
+          op.tail.map((p, k) => p * tail[k]),
+        );
+    }
+    walk(
+      0,
+      0,
+      0,
+      x.map(() => 1),
+    );
+    const component = (part, bits) =>
+      part.options[part.ids.reduce((m, id, j) => m | (((bits >> id) & 1) << j), 0)];
+    const curve = (bits) =>
+      x.map((q, k) => [q, parts.reduce((s, g) => s * component(g, bits).tail[k], 1)]);
+    const ceiling = Math.min(
+      target,
+      ...parts.map((g) =>
+        Math.floor((g.stock + g.ids.reduce((a, i) => a + orders[i].quantity, 0)) / g.use),
+      ),
+    );
+    return { orders, parts, plans, component, curve, model, ceiling };
+  }
+  // Average complete conditional distributions, NOT the marginal probabilities of individual orders.
+  function solve(c) {
+    validate(c);
+    const base = conditional(c);
+    let result = base;
+    if (c.shock != null) {
+      const { supplier, delay, chance } = c.shock;
+      if (
+        !base.orders.some((o) => o.supplier === supplier) ||
+        !Number.isInteger(delay) ||
+        delay < 1 ||
+        delay > 30 ||
+        !Number.isInteger(chance) ||
+        chance < 1 ||
+        chance > 100
+      )
+        fail('Use a listed supplier, 1–30 extra days and a 1–100% disruption chance.');
+      const alt = conditional(c, c.shock),
+        w = chance / 100;
+      const mix = (a, b) => (a === b ? a : a * (1 - w) + b * w);
+      const orders = base.orders.map((o, i) => ({
+        ...o,
+        std: mix(o.std, alt.orders[i].std),
+        air: mix(o.air, alt.orders[i].air),
+      }));
+      const plans = base.plans.map((p, i) => ({
+        ...p,
+        mean: mix(p.mean, alt.plans[i].mean),
+        hit: mix(p.hit, alt.plans[i].hit),
+      }));
+      const component = (part, bits) => {
+        const b = base.component(part, bits),
+          d = alt.component(alt.parts[base.parts.indexOf(part)], bits);
+        return {
+          ...b,
+          hit: mix(b.hit, d.hit),
+          mean: mix(b.mean, d.mean),
+          tail: b.tail.map((v, i) => mix(v, d.tail[i])),
+        };
+      };
+      const curve = (bits) => {
+        const other = alt.curve(bits);
+        return base.curve(bits).map(([q, p], i) => [q, mix(p, other[i][1])]);
+      };
+      result = { ...base, orders, plans, component, curve, normal: base.plans, disrupted: alt.plans };
+    }
+    const { plans } = result;
+    const ranked = plans.slice().sort((a, b) => a.cost - b.cost || a.bits - b.bits);
+    const fronts = {};
+    for (const key of ['units', 'target']) {
+      const val = (p) => (key === 'units' ? p.mean : p.hit);
+      let f = [];
+      for (const p of ranked) {
+        let last = f.at(-1);
+        if (!last || val(p) > val(last) * (1 + 1e-14)) {
+          if (last && last.cost === p.cost) f.pop();
+          f.push(p);
+        }
+      }
+      fronts[key] = f;
+    }
+    const best = (budget = +c.budget, key = c.objective) =>
+      fronts[key].findLast((r) => r.cost <= budget);
+    const floor = (bits, confidence = 0.9) =>
+      result.curve(bits).findLast(([q, p]) => p >= confidence)[0];
+    return { ...result, fronts, best, floor, max: ranked.at(-1).cost, baseline: plans[0] };
+  }
+  const api = { parse, cols, sample, config, fit, solve, demoHistory };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Airbridge = api;
+})(globalThis);
+
+</script>
+    <script>
+/* Parametric exploded view. The four custom meshes illustrate only the demo BOM. */
+function assembly(s, plan, selected, isDemo) {
+  const a = s.parts.map((g) => s.component(g, plan.bits));
+  const weak = Math.min(...a.map((o) => o.hit)) === 1 ? -1 : Math.min(...a.map((o) => o.hit));
+  const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const grad = (id, colors) =>
+    `<linearGradient id="${id}" x2=".96" y2=".28">${colors.map((v, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${v}"/>`).join('')}</linearGradient>`;
+  const rect = (x, y, w, h, c, r = 0, ex = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${ex}/>`;
+  const line = (d, c, w = 1, x = '') =>
+    `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${x}/>`;
+  const ring = (x, y, r, fill, stroke = '#a1acae', w = 1) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const bolt = (x, y) => ring(x, y, 6, '#2c3438', '#c2cacb') + ring(x, y, 3, '#121a1e', '#11191b');
+  const bolts = [
+    [10, 10],
+    [210, 10],
+    [210, 140],
+    [10, 140],
+  ]
+    .map((t) => bolt(...t))
+    .join('');
+  const edge = (k, depth, fill, r = 9) =>
+    seq(
+      depth,
+      (i) =>
+        `<g transform="translate(0 ${depth - i})"><g transform="${k}">${rect(0, 0, 220, 150, fill, r)}</g></g>`,
+    );
+  const iso = 'matrix(.93 .372 -.74 .43 143 0)';
+  const lid =
+    rect(0, 0, 220, 150, 'url(#metal)', 10, 'stroke="#e4eced"') +
+    rect(6, 6, 208, 138, 'none', 7, 'stroke="#49565e" stroke-width="1.2"') +
+    rect(20, 17, 180, 116, '#879398', 9, 'stroke="#cbd3d4" stroke-width="2"') +
+    rect(23, 20, 174, 110, 'url(#metal)', 8) +
+    seq(
+      16,
+      (i) =>
+        rect(29 + i * 10.4, 27, 4.2, 96, '#49545c', 2) + rect(29 + i * 10.4, 27, 1.5, 96, '#dae2df', 1),
+    ) +
+    rect(74, 56, 72, 40, '#78868d', 2, 'stroke="#c7d2d5"') +
+    rect(78, 60, 64, 32, '#333d43', 1) +
+    `<text x="83" y="74" fill="#e6ebec" font-family="monospace" font-size="10" letter-spacing="2">AB / 04</text>` +
+    seq(19, (i) => rect(84 + i * 2.64, 79, i % 3 ? 1 : 2, 7, '#b9c5c3')) +
+    bolts;
+  const buses =
+    rect(4, 2, 211, 146, '#202a2d', 9, 'stroke="#667175"') +
+    rect(11, 9, 198, 132, '#10181a', 8) +
+    seq(3, (i) => {
+      let y = 18 + i * 43;
+      return (
+        rect(14, y, 192, 31, 'url(#cu)', 6, 'stroke="#fcc797"') +
+        rect(20, y + 5, 180, 18, 'none', 4, 'stroke="#984526"') +
+        seq(
+          4,
+          (k) =>
+            ring(32 + k * 52, y + 15, 8, '#985033', '#ffd2ad', 2) +
+            ring(32 + k * 52, y + 15, 4, '#182527', '#4f2f21'),
+        )
+      );
+    }) +
+    bolts;
+  const chip = (x, y, w, h) =>
+    rect(x - 2, y - 2, w + 5, h + 5, '#092823', 2) +
+    seq(Math.floor(w / 3), (i) => rect(x + i * 3, y - 4, 1.4, h + 8, '#acbdb2')) +
+    seq(Math.floor(h / 3), (i) => rect(x - 4, y + i * 3, w + 8, 1.4, '#acbdb2')) +
+    rect(x, y, w, h, '#0d161b', 2, 'stroke="#64716e"') +
+    rect(x + 3, y + 3, w - 6, h - 6, '#293537', 1) +
+    ring(x + 6, y + 6, 1, '#aaa');
+  const pcb =
+    rect(0, 0, 220, 150, '#134d3f', 6, 'stroke="#79ad8d"') +
+    rect(5, 5, 210, 140, 'none', 6, 'stroke="#407e63"') +
+    seq(30, (i) =>
+      line(
+        `M${10 + 6 * i} 8v${11 + (i % 7) * 5}l${i % 2 ? 10 : -8} 10v${50 + (i % 5) * 6}l8 8v12`,
+        '#59957a',
+        0.7,
+      ),
+    ) +
+    seq(18, (i) => line(`M6 ${14 + i * 6}h${10 + (i % 4) * 10}l12 12h130l8 -8h14`, '#60a475', 0.55)) +
+    chip(75, 45, 54, 54) +
+    chip(154, 22, 32, 30) +
+    chip(155, 76, 32, 26) +
+    chip(21, 77, 29, 36) +
+    seq(8, (i) => rect(26 + i * 5, 23, 3, 24, '#e4be75')) +
+    seq(20, (i) => rect(65 + i * 6, 123, 3, 16, '#d7ae69')) +
+    seq(
+      12,
+      (i) => rect(195, 22 + i * 9, 10, 5, '#cad4cc', 1) + rect(197, 22 + i * 9, 6, 5, '#7d7464'),
+    ) +
+    seq(8, (i) => ring(15 + i * 6.4, 60, 2, '#9f805a', '#e5bf8f')) +
+    bolts;
+  const base =
+    rect(0, 0, 220, 150, 'url(#base)', 10, 'stroke="#a6b1b0"') +
+    rect(14, 14, 192, 122, '#242f35', 7, 'stroke="#8e9b9c"') +
+    seq(
+      9,
+      (i) =>
+        rect(22, 20 + i * 12.4, 175, 8, 'url(#metal)', 3) +
+        line(`M25 ${22 + i * 12.4}h170`, '#ebefec', 0.7),
+    ) +
+    bolts;
+  const count = a.length,
+    amp = count === 1 ? 0 : 279 / (count - 1),
+    ys = a.map((o, i) => (count === 1 ? 143 : 10 + i * amp));
+  let fig = `<defs>${grad('metal', ['#78868c', '#d5dfe0', '#a5b3b9', '#727e83', '#b5c1c4'])}${grad('base', ['#374246', '#89979b', '#637075', '#293237'])}${grad('edge', ['#233038', '#75828a', '#334048', '#10191d'])}${grad('cu', ['#97512e', '#ffc38b', '#e2824e', '#b05e34', '#fbc697'])}<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".78" fill="#475154"/></pattern></defs><rect width="530" height="468" fill="url(#dots)" opacity=".44"/>`;
+  fig += line('M18 265l264 106 150 -87M17 298l275 110 152 -90', '#30393c', 0.85);
+  for (const [x, y] of [
+    [145, 9],
+    [332, 83],
+    [237, 138],
+    [49, 65],
+  ])
+    fig += line(`M${x} ${y}v298`, '#889b97', 1, 'stroke-dasharray="3 6" opacity=".68"');
+  for (let i = count - 1; i >= 0; i--) {
+    let g = s.parts[i],
+      o = a[i],
+      Y = ys[i],
+      focus = selected === i,
+      shade = selected !== null && !focus,
+      accent = focus ? '#cefa87' : o.hit === weak ? '#ffc48e' : '#d0d9d7',
+      text = g.name.length > 18 ? g.name.slice(0, 16) + '…' : g.name;
+    let top = isDemo
+      ? [lid, buses, pcb, base][i]
+      : rect(0, 0, 220, 150, 'url(#base)', 8, 'stroke="#abb6b7"') +
+        seq(11, (k) => rect(17 + k * 17, 18, 9, 111, '#283337', 3)) +
+        bolts;
+    const deep = isDemo ? [13, 7, 4, 16][i] : 8;
+    fig += `<g data-layer="${i}" class="layer" tabindex="0" role="button" aria-pressed="${focus}" aria-label="Filter ${esc(g.name)} orders. ${esc(pct(o.hit))} chance of enough parts." transform="translate(0 ${Y})"><title>${esc(g.name)} · ${esc(pct(o.hit))} part coverage probability</title><g class="mesh" opacity="${shade ? 0.36 : 1}">${edge(iso, deep, i === 2 && isDemo ? '#102c26' : 'url(#edge)')}<g transform="${iso}">${top}${focus ? rect(0, 0, 220, 150, 'none', 8, 'stroke="#cdff82" stroke-width="4"') : ''}</g></g>${line('M292 87l42 -24h20', accent, 1, 'opacity=".76"')}${ring(292, 87, 3.6, accent, '#141b1b', 1.6)}<rect x="342" y="36" width="189" height="60" fill="transparent"/><text x="363" y="62" font-weight="520" fill="${accent}" font-size="${text.length > 13 ? 13 : 16}" ${text.length > 13 ? 'textLength="156" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(text)}</text><text x="363" y="83" fill="${accent}" font-size="15" font-family="monospace">${esc(pct(o.hit))}${o.hit === weak ? '  /  LOW' : ''}</text></g>`;
+  }
+  return fig;
+}
+
+</script>
+    <script>
+'use strict';
+const $ = (id) => document.getElementById(id),
+  A = Airbridge,
+  esc = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    ),
+  num = (n) => Math.round(n).toLocaleString('en-US'),
+  money = (n) => '$' + num(n),
+  pct = (p) =>
+    p > 0 && p < 0.0005 ? '<0.1%' : p > 0.9995 && p < 1 ? '>99.9%' : (p * 100).toFixed(1) + '%',
+  fmt = (p) => esc(pct(p)),
+  set = (k, t) => ($(k).textContent = t);
+let c = { ...A.config },
+  s = A.solve(c),
+  manual = null,
+  selected = null,
+  log = [],
+  memoryOnly = false,
+  notice,
+  remote =
+    location.protocol === 'http:' &&
+    ['127.0.0.1', 'localhost'].includes(location.hostname) &&
+    document.querySelector('meta[name=airbridge-local]') !== null;
+const best = () => s.best(c.budget, c.objective),
+  current = () => (manual == null ? best() : s.plans[manual]),
+  front = () => s.fronts[c.objective],
+  score = (p) => (c.objective === 'units' ? p.mean : p.hit * 100),
+  air = (p, i) => (p.bits >> i) & 1;
+function toast(str) {
+  set('note', str);
+  clearTimeout(notice);
+  notice = setTimeout(() => set('note', ''), 3500);
+}
+function use(next, bits = null) {
+  const other = A.solve(next);
+  if (
+    bits !== null &&
+    (!Number.isInteger(bits) || !other.plans[bits] || other.plans[bits].cost > next.budget)
+  )
+    throw Error('The selected orders exceed the available budget.');
+  s = other;
+  c = { ...next };
+  selected = null;
+  manual = bits;
+  draw();
+}
+function setBudget(v) {
+  if (!Number.isFinite(v) || v < 0 || v > 14000000 || !Number.isInteger(v))
+    return toast('Use a whole dollar budget from 0 to 14,000,000.');
+  c.budget = v;
+  manual = null;
+  draw();
+}
+function rush() {
+  let bits = 0,
+    rem = c.budget;
+  for (const i of s.orders
+    .map((_, i) => i)
+    .sort(
+      (a, b) =>
+        s.orders[b].standard_days - s.orders[a].standard_days ||
+        s.orders[a].air_cost - s.orders[b].air_cost,
+    )) {
+    const o = s.orders[i];
+    if (o.air_cost <= rem) {
+      rem -= o.air_cost;
+      bits += 1 << i;
+    }
+  }
+  return s.plans[bits];
+}
+function dif(n, mode) {
+  return mode === 'units'
+    ? `${Math.abs(n) < 0.05 ? '0' : Math.abs(n) < 1 ? Math.abs(n).toFixed(1) : num(Math.abs(n))} units`
+    : `${Math.abs(n) < 0.05 && n !== 0 ? '<0.1' : Math.abs(n).toFixed(1)} pp`;
+}
+function plot() {
+  const p = current(),
+    f = front(),
+    v = best(),
+    max = Math.max(s.max, c.budget),
+    base = score(f[0]),
+    hi = score(f.at(-1)),
+    span = hi > base ? hi - base : 1,
+    X = (x) => (x / max) * 500,
+    Y = (y) => 102 - ((y - base) / span) * 85;
+  let d = `M0 102`;
+  for (const b of f.slice(1)) d += ` H${X(b.cost)}V${Y(score(b))}`;
+  d += ' H500';
+  let at = X(c.budget);
+  const marker = (plan) =>
+    `<circle cx="${X(plan.cost)}" cy="${Y(score(plan))}" r="5" fill="#161a1c" stroke="#ffc48e" stroke-width="2"/>`;
+  $('graph').innerHTML =
+    `<title>Best ${c.objective === 'units' ? 'expected output' : 'completion probability'} under each freight cap. Each step is a different bundle.</title><defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#bffc88" stop-opacity=".22"/><stop offset="1" stop-color="#bffc88" stop-opacity=".02"/></linearGradient><clipPath id="range"><rect width="${at}" height="118"/></clipPath></defs>${[18, 60, 102].map((y) => `<path d="M0 ${y}H500" stroke="#384143" stroke-dasharray="2 5"/>`).join('')}<path d="${d}" stroke="#697876" stroke-width="2" fill="none"/><g clip-path="url(#range)"><path d="${d}V116H0Z" fill="url(#shade)"/><path d="${d}" stroke="#bff58c" stroke-width="2.3" fill="none"/></g><path d="M${at} 2V116" stroke="#c0f58b" stroke-dasharray="3 4" opacity=".75"/><circle cx="${at}" cy="${Y(score(v))}" r="8" fill="#c0f58b33"/><circle cx="${at}" cy="${Y(score(v))}" r="4" fill="#ceff99"/>${p.bits === v.bits ? '' : marker(p)}<text x="3" y="12" fill="#b3c1c0">${c.objective === 'units' ? num(hi) + ' units' : fmt(hi / 100)}</text><text x="3" y="94" fill="#b3c1c0">${c.objective === 'units' ? num(base) : fmt(base / 100)}</text>`;
+  $('budget').max = max;
+  $('budget').value = c.budget;
+  $('budget').style.setProperty('--pct', at / 5 + '%');
+  $('cash').value = c.budget;
+  set('axisend', money(max));
+  let next = f.find((z) => z.cost > c.budget);
+  set('ylabel', c.objective === 'units' ? 'Best output by budget' : 'Best odds by budget');
+  $('tip').innerHTML =
+    manual !== null
+      ? `<span class="warn">Manual plan · ${esc(dif(score(v) - score(p), c.objective))} below optimum. Changing the budget re-optimizes.</span>`
+      : next
+        ? `<button data-add="${next.cost}">Next gain: +${esc(dif(score(next) - score(v), c.objective))} at ${money(next.cost)} (+${money(next.cost - c.budget)}) →</button>`
+        : 'Best attainable result reached. Extra freight cannot improve this objective.';
+}
+function compare() {
+  const opts = [
+    ['Standard', s.baseline],
+    ['Rush first', rush()],
+    ['Optimal', best()],
+  ];
+  if (manual !== null) opts.push(['Manual', current()]);
+  $('compare').innerHTML =
+    '<div class="cRow"><span>Plan</span><span>Freight</span><span>Expected</span><span>Full build</span></div>' +
+    opts
+      .map(
+        ([label, p]) =>
+          `<div class="cRow ${label === (manual === null ? 'Optimal' : 'Manual') ? 'accent' : ''}"><span>${label}</span><span>${money(p.cost)}</span><span>${num(p.mean)}</span><span>${fmt(p.hit)}</span></div>`,
+      )
+      .join('');
+}
+function draw() {
+  set('note', '');
+  let p = current(),
+    b = best(),
+    n = s.orders.filter((_, i) => air(p, i)).length;
+  const demo = c.csv === A.sample;
+  set(
+    'origin',
+    `${demo ? 'Synthetic orders' : 'Imported orders'}   /   ${c.history ? 'Fitted on your history' : 'Synthetic risk model'}${s.model.score >= s.model.base ? ' / Warning: model does not beat baseline' : ''}${c.shock ? ' / Delay risk active' : ''}`,
+  );
+  set('name', c.name);
+  $('spec').innerHTML =
+    `${num(c.target)} units due in ${c.days} ${c.days === 1 ? 'day' : 'days'}<i>·</i>${s.parts.length} parts<i>·</i>${s.orders.length} orders`;
+  $('objective').value = c.objective;
+  set('expected', num(p.mean));
+  set('target', '/ ' + num(c.target) + ' units');
+  $('delta').innerHTML =
+    `<b>+${num(p.mean - s.baseline.mean)} units</b> vs. ${num(s.baseline.mean)} with standard freight`;
+  set('hit', pct(p.hit));
+  set('cost', money(p.cost));
+  set('count', n + ' / ' + s.orders.length);
+  plot();
+  const g = s.parts.slice().sort((a, b) => s.component(a, p.bits).hit - s.component(b, p.bits).hit)[0];
+  $('assembly').innerHTML = assembly(s, p, selected, demo);
+  set('clear', selected === null ? 'Select a part' : 'Clear filter ×');
+  $('clear').disabled = selected === null;
+  $('cap').innerHTML =
+    s.ceiling < c.target
+      ? `<span class="warn">Even with every order, stock can cover only ${num(s.ceiling)} units. Change the target or source more parts.</span>`
+      : s.parts.every((t) => t.stock >= t.use * c.target)
+        ? 'Stock on hand covers this build.'
+        : `<span class="warn">${esc(g.name)}</span> has the lowest coverage. ${num(g.stock)} on hand · ${num(g.use * c.target)} needed.`;
+  set('floor', '90% probability floor: ' + num(s.floor(p.bits)) + ' units');
+  set(
+    'riskdesc',
+    c.shock
+      ? c.shock.supplier + ': ' + c.shock.chance + '% chance of a ' + c.shock.delay + '-day delay'
+      : 'Assumes independent deliveries.',
+  );
+  $('stress').parentElement.classList.toggle('active', !!c.shock);
+  set('stress', c.shock ? 'Edit stress test' : 'Stress test');
+  set(
+    'planmode',
+    (manual === null ? 'Optimal plan' : 'Manual comparison') +
+      ' / ' +
+      num(s.plans.length) +
+      ' bundles evaluated',
+  );
+  $('reset').disabled = manual === null;
+  const chosen = s.orders.filter((_, i) => air(p, i)).map((o) => o.po);
+  const greed = rush(),
+    adv = p.mean - greed.mean;
+  const budgetLeft = c.budget - p.cost;
+  set(
+    'explain',
+    (chosen.length ? 'Fly ' + chosen.join(', ') + '. ' : 'Keep every order on standard freight. ') +
+      `${money(budgetLeft)} left. ` +
+      (Math.abs(adv) >= 0.5
+        ? `This plan yields ${num(Math.abs(adv))} ${adv > 0 ? 'more' : 'fewer'} expected units than rushing the latest orders first. `
+        : '') +
+      'Select an order ID to see its impact.',
+  );
+  $('filter').innerHTML =
+    selected === null
+      ? ''
+      : `<button data-clear="1">${esc(s.parts[selected].name)} × &nbsp; Show all orders</button>`;
+  $('table').innerHTML =
+    '<div class="decision headings"><div>Purchase order</div><div>Part</div><div>Quantity</div><div>Standard</div><div>Air</div><div>Air cost</div><div>By air?</div></div>' +
+    s.orders
+      .map((o, i) => {
+        if (selected !== null && !s.parts[selected].ids.includes(i)) return '';
+        const on = air(p, i);
+        return `<div class="decision ${on ? 'active' : ''}"><div><button class="rowlabel" data-info="${i}">${esc(o.po)}</button><div class="minor">${esc(o.supplier)}</div></div><div>${esc(o.part)}<div class="minor">${num(o.stock)} in stock</div></div><div><span class="mini">Qty</span>${num(o.quantity)}</div><div><span class="mini">Standard</span>${fmt(o.std)}<div class="minor">${o.standard_days}d transit</div></div><div><span class="mini">Air</span>${fmt(o.air)}<div class="minor">${o.air_days}d transit</div></div><div><span class="mini">Air cost</span>${money(o.air_cost)}</div><div class="end"><button class="status" data-switch="${i}" aria-label="Expedite ${esc(o.po)} by air" aria-pressed="${Boolean(on)}">${on ? 'Air' : 'Add'}</button></div></div>`;
+      })
+      .join('');
+  compare();
+  set(
+    'foot',
+    `Airbridge / ${remote ? 'SQLite on this device' : 'Local browser storage'} · ${c.history ? 'Imported outcomes' : 'Synthetic probabilities'} · No orders sent`,
+  );
+}
+function show(title, html) {
+  set('mtitle', title);
+  $('pane').innerHTML = html;
+  set('error', '');
+  if (!$('modal').open) $('modal').showModal();
+  $('modal').scrollTop = 0;
+}
+function closeBox() {
+  $('modal').close();
+}
+const failUI = (e) => set('error', e.message || String(e));
+function info(i) {
+  const o = s.orders[i],
+    p = current(),
+    on = air(p, i),
+    other = s.plans[p.bits ^ (1 << i)],
+    delta = other.mean - p.mean,
+    stand = s.plans[1 << i].mean - s.baseline.mean,
+    may = other.cost <= c.budget;
+  show(
+    o.po + ' / ' + o.part,
+    `<p>${esc(o.supplier)} supplies ${num(o.quantity)} pieces. Each build needs ${o.per_build}. You hold ${num(o.stock)} pieces of this part.</p><h3>Arrival by day ${c.days}</h3><p>Standard: ${o.standard_days} days, ${fmt(o.std)} on time. Air: ${o.air_days} days, ${fmt(o.air)} on time. ${c.shock?.supplier === o.supplier ? `These probabilities include a ${c.shock.chance}% chance of ${c.shock.delay} extra days on both routes. ` : ''}The supplier’s historical late rate is ${o.late_pct}%.</p><h3>If you ${on ? 'remove air freight' : 'switch to air'}</h3><p>Holding everything else fixed, expected output ${delta < 0 ? 'drops' : 'increases'} by ${esc(dif(delta, 'units'))}. Full-build probability goes from ${fmt(p.hit)} to ${fmt(other.hit)}. Freight would total ${money(other.cost)}.</p><p>On its own, this upgrade adds ${esc(dif(stand, 'units'))} over all-standard shipping. The difference depends on which other parts arrive in time.</p>${may ? '' : `<p class="warn">Over budget by ${money(other.cost - c.budget)}. Remove another upgrade first.</p>`}<div class="actions"><button class="primary" data-switch="${i}" ${may ? '' : 'disabled'}>${on ? 'Remove from air' : 'Upgrade for ' + money(o.air_cost)}</button><button data-dismiss>Close</button></div>`,
+  );
+}
+// Only apply a preview when the user explicitly chooses it.
+function stress() {
+  const suppliers = [...new Set(s.orders.map((o) => o.supplier))];
+  const params = c.shock || {
+    supplier: suppliers.includes('Meridian') ? 'Meridian' : suppliers[0],
+    chance: 35,
+    delay: 4,
+  };
+  show(
+    'Supplier stress test',
+    `<p>What if every order from one supplier slips together, even by air? Compare the best plan without a delay risk against the best plan with it. Both stay under ${money(c.budget)}.</p>
+ <form id="stressform"><label>Supplier<select id="vendor">${suppliers.map((t) => `<option ${t === params.supplier ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+ <div class="numrow"><label>Extra days<input type="number" id="lag" min="1" max="30" value="${params.delay}" required></label><label>Chance (%)<input type="number" id="chance" min="1" max="100" value="${params.chance}" required></label></div>
+ <div id="stressview" aria-live="polite"></div><div class="actions"><button class="primary" type="submit">Apply & optimize</button>${c.shock ? '<button type="button" id="unshock" class="outline">Remove delay risk</button>' : ''}<button type="button" data-dismiss>Cancel</button></div></form>`,
+  );
+  const normal = c.shock ? A.solve({ ...c, shock: null }) : s,
+    original = normal.best(c.budget, c.objective);
+  const inputs = () => ({
+    supplier: $('vendor').value,
+    delay: +$('lag').value,
+    chance: +$('chance').value,
+  });
+  function preview() {
+    if (!$('stressform').checkValidity()) {
+      set('stressview', 'Enter 1–30 days and 1–100% chance.');
+      return;
+    }
+    const shock = inputs(),
+      s2 = A.solve({ ...c, shock }),
+      hedge = s2.best(),
+      units = c.objective === 'units',
+      fmtScore = (p) => (units ? num(p.mean) : fmt(p.hit));
+    const row = (label, i) =>
+      `<div class="cRow"><span>${label}</span><span>${fmtScore(s2.normal[i])}</span><span>${fmtScore(s2.disrupted[i])}</span><span>${fmtScore(s2.plans[i])}</span></div>`;
+    const diff = (a, b) =>
+      s.orders
+        .filter((o, i) => air(a, i) && !air(b, i))
+        .map((o) => o.po)
+        .join(', ');
+    const add = diff(hedge, original),
+      drop = diff(original, hedge);
+    $('stressview').innerHTML =
+      `<h3>${units ? 'Expected units' : 'Full build probability'} by scenario</h3><div class="cRow"><span>Plan</span><span>Normal</span><span>Delayed</span><span>Weighted</span></div>${row('Original', original.bits)}${row('Hedged', hedge.bits)}<p class="accent">${add || drop ? esc([add ? 'Fly ' + add : '', drop ? 'Move ' + drop + ' to standard' : ''].filter(Boolean).join('. ')) + '.' : 'Same orders remain optimal.'} Freight: ${money(original.cost)} → ${money(hedge.cost)}.</p><p>Weighted result: ${100 - shock.chance}% normal + ${shock.chance}% delayed. This is a what-if assumption, not a predicted disruption. Applying it replaces manual edits.</p>`;
+  }
+  $('stressform').oninput = preview;
+  preview();
+  $('stressform').onsubmit = (e) => {
+    e.preventDefault();
+    use({ ...c, shock: inputs() });
+    closeBox();
+    toast('Re-optimized for shared delay risk.');
+  };
+  if (c.shock)
+    $('unshock').onclick = () => {
+      use({ ...c, shock: null });
+      closeBox();
+    };
+}
+$('stress').onclick = stress;
+
+function method() {
+  let m = s.model;
+  show(
+    'How the plan is calculated',
+    `<p>One finished build requires all listed parts. All quantities are pieces, times are days from now, and costs are extra freight dollars for one whole purchase order.</p><h3>01 / Predict each arrival</h3><p>${m.synthetic ? 'The example uses 2,400 generated outcomes, not supplier records.' : 'The model uses the shipment history you imported.'} A logistic regression learns from ${num(m.n)} earlier rows. The final ${num(m.holdout)} are held out. Give the model only a late rate known before each shipment.</p><pre>slack = clamp(days left − transit, −6, 6)\nz = ${m.b[0].toFixed(3)} + ${m.b[1].toFixed(3)} × slack / 3\n    − ${Math.abs(m.b[2]).toFixed(3)} × (late % − 20) / 20\nP(on time) = 1 / (1 + exp(−z))</pre><p>Held-out Brier loss: <b>${m.score.toFixed(4)}</b> versus ${m.base.toFixed(4)} predicting one constant training rate. Lower is better. ${m.score >= m.base ? 'This fit does not beat the simple baseline. Do not rely on it.' : m.synthetic ? 'This checks synthetic behavior only, not real forecast accuracy.' : 'Check for distribution shift before relying on these estimates.'}</p><h3>02 / Account for all parts</h3><p>For each component, distribution convolution adds full order quantities on arrival and zero if late. Stock counts once. Part capacity is floor(available pieces / pieces per build). The smallest capacity limits output, capped at the target.</p><pre>P(output ≥ k) = product of component coverage probabilities at k\nE[output] = sum of P(output ≥ k), k = 1…target</pre><p>The 90% floor is the largest output with at least 90% modeled coverage. By default, deliveries are independent. Stress test adds one shared supplier delay. Each scenario uses independent arrivals conditional on the delay, then weights the two complete output distributions. Shown arrival probabilities are weighted; quoted days exclude the delay. Other shared port outages, line throughput, yield loss, split shipments and order substitutions are not modeled. Upgrading alters quoted days only, not the supplier rate.</p><h3>03 / Search every freight bundle</h3><p>All ${num(s.plans.length)} combinations are evaluated, not sampled. The budget limits total extra freight. Maximize expected units or the probability of the full build, breaking ties on lower spend then input order. The chart is the best achievable result under each cap, not a forecast over time.</p><p>Counts are rounded only for display. Models are estimates, not commitments. No decisions are sent to suppliers.</p><button class="outline" data-download="history">Download training history</button>`,
+  );
+}
+function download(name, text, type = 'text/csv;charset=utf-8') {
+  let link = document.createElement('a'),
+    url = URL.createObjectURL(new Blob([text], { type }));
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportCSV() {
+  let p = current(),
+    out = [
+      [
+        'po',
+        'part',
+        'supplier',
+        'quantity',
+        'mode',
+        'freight_usd',
+        'quoted_days',
+        'on_time_probability',
+        'build_target',
+        'days_left',
+        'budget_usd',
+        'plan_expected_units',
+        'plan_full_build_probability',
+        'plan_freight_usd',
+        'plan_type',
+        'risk_data',
+        'order_data',
+        'objective',
+        'units_at_90pct',
+        'delay_supplier',
+        'delay_days',
+        'delay_chance_pct',
+      ],
+    ];
+  s.orders.forEach((o, i) => {
+    let v = air(p, i);
+    out.push([
+      o.po,
+      o.part,
+      o.supplier,
+      o.quantity,
+      v ? 'air' : 'standard',
+      v ? o.air_cost : 0,
+      v ? o.air_days : o.standard_days,
+      (v ? o.air : o.std).toFixed(6),
+      c.target,
+      c.days,
+      c.budget,
+      p.mean.toFixed(4),
+      p.hit.toFixed(8),
+      p.cost,
+      manual === null ? 'optimal' : 'manual',
+      c.history ? 'imported' : 'synthetic',
+      c.csv === A.sample ? 'synthetic' : 'imported',
+      c.objective,
+      s.floor(p.bits),
+      c.shock?.supplier || '',
+      c.shock?.delay || 0,
+      c.shock?.chance || 0,
+    ]);
+  });
+  download(
+    'airbridge-decisions.csv',
+    out
+      .map((row) => row.map((x) => '"' + String(x).replaceAll('"', '""') + '"').join(','))
+      .join('\r\n'),
+  );
+  toast('Decision CSV prepared. No orders sent.');
+}
+function edit(csvMode) {
+  const fields = `<label>Build name<input id="ename" maxlength="60" value="${esc(c.name)}" required></label><div class="numrow"><label>Target units<input id="etarget" type="number" min="1" max="1000000" value="${c.target}" required></label><label>Days until build<input id="edays" type="number" min="0" max="365" value="${c.days}" required></label></div>`;
+  show(
+    csvMode ? 'Import orders & history' : 'Edit build',
+    `<form id="inputs">${fields}<label>Freight budget ($)<input id="emax" type="number" min="0" max="14000000" value="${c.budget}" required></label>${csvMode ? `<h3>Open purchase orders</h3><p>One row per order. Up to 14 orders, 6 parts and 6 orders per part. Use whole numbers. Repeat the same stock on each row of a part. Stock is counted once. Changing order data clears the stress test. Use fictional or anonymized data only. Calculations run in this browser. Saved plans are visible to other users of this browser profile.</p><button class="outline" type="button" data-download="sample">Example orders ↓</button><label>Load orders CSV<input id="pick" type="file" accept=".csv,text/csv"></label><label>Orders CSV<textarea id="data" spellcheck="false" wrap="off">${esc(c.csv)}</textarea></label><details><summary>Column guide</summary><p>po: unique order ID. part: common part name. supplier: vendor alias. stock: pieces on hand. per_build: pieces required per finished unit. quantity: incoming pieces. standard_days and air_days: remaining transit times; air must be faster. air_cost: extra dollars per order. late_pct: historical supplier late percentage from 0 to 100.</p></details><h3>Optional: train on your own outcomes</h3><p>Without history all predictions are synthetic, even for imported orders. Supply 100–10,000 rows, oldest first: slack_days (days available minus quoted transit), late_pct (prior supplier rate), on_time (1 or 0). No future information.</p><button type="button" class="outline" data-download="exampleHistory">Example history ↓</button><label>Load outcomes CSV<input id="trainfile" type="file" accept=".csv,text/csv"></label><label>History CSV<textarea id="train" wrap="off" placeholder="Empty = generated training data" spellcheck="false">${esc(c.history)}</textarea></label>` : '<p>Changing the build recalculates all probabilities and replaces manual selections. Use Import CSV to edit stock, purchase orders and training history.</p>'}<div class="actions"><button type="submit" class="primary">Recalculate</button><button type="button" data-dismiss>Cancel</button></div></form>`,
+  );
+  if (csvMode)
+    for (let [id, target] of [
+      ['pick', 'data'],
+      ['trainfile', 'train'],
+    ])
+      $(id).onchange = async (ev) => {
+        try {
+          let f = ev.currentTarget.files[0];
+          if (!f) return;
+          if (f.size > 450000) throw Error('File too large. Use ≤450 KB.');
+          $(target).value = await f.text();
+          set('error', '');
+        } catch (e) {
+          $(id).value = '';
+          failUI(e);
+        }
+      };
+  $('inputs').onsubmit = (e) => {
+    e.preventDefault();
+    try {
+      let next = {
+        ...c,
+        name: $('ename').value.trim(),
+        target: +$('etarget').value,
+        days: +$('edays').value,
+        budget: +$('emax').value,
+      };
+      if (csvMode) {
+        next.csv = $('data').value.trim();
+        next.history = $('train').value.trim();
+        if (next.csv !== c.csv) next.shock = null;
+        if (next.history.replaceAll('\r\n', '\n') === A.demoHistory) next.history = '';
+        if (next.csv !== A.sample && next.name === A.config.name) next.name = 'Imported build';
+      }
+      use(next);
+      closeBox();
+      toast('Recalculated ' + num(s.plans.length) + ' plans');
+    } catch (e) {
+      failUI(e);
+    }
+  };
+}
+async function api(action, payload) {
+  const res = await fetch(
+    '/api/' + action,
+    payload
+      ? {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }
+      : {},
+  );
+  const json = await res.json();
+  if (!res.ok) throw Error(json.error || 'Could not reach storage');
+  return json;
+}
+function updateLog() {
+  set('counter', log.length || '');
+}
+async function readLog() {
+  try {
+    log = remote ? await api('plans') : JSON.parse(localStorage.getItem('airbridge.v1') || '[]');
+    if (!Array.isArray(log)) throw Error('Invalid data');
+    updateLog();
+  } catch (e) {
+    memoryOnly = true;
+    log = [];
+    toast('Storage unavailable. Export a copy before closing.');
+  }
+}
+function save() {
+  show(
+    'Save a decision',
+    `<p>${esc(c.name)} · ${num(current().mean)} expected units · ${money(current().cost)} freight.</p><p>${remote ? 'This stores inputs and decisions in SQLite on this computer.' : 'Inputs and decisions stay in this browser.'} Snapshots include imported history. Save only data you are allowed to keep.</p><form id="saveform"><label>Plan name<input id="title" value="${esc(c.name)} / ${money(c.budget)}" required maxlength="92"></label><label>Decision notes<textarea id="notes" maxlength="500" placeholder="What changed? What should the next shift know?"></textarea></label><div class="actions"><button type="submit" class="primary">Save snapshot</button><button type="button" data-dismiss>Cancel</button></div></form>`,
+  );
+  $('saveform').onsubmit = async (evt) => {
+    evt.preventDefault();
+    const btn = evt.currentTarget.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      const label = $('title').value.trim();
+      if (!label) throw Error('A plan name is required.');
+      let snap = { label, notes: $('notes').value, config: { ...c }, bits: current().bits };
+      if (remote) {
+        await api('plans', snap);
+        await readLog();
+      } else {
+        let record = {
+          ...snap,
+          id: Date.now(),
+          date: new Date().toISOString(),
+          mean: current().mean,
+          cost: current().cost,
+          hit: current().hit,
+        };
+        const next = [record, ...log];
+        if (!memoryOnly)
+          try {
+            localStorage.setItem('airbridge.v1', JSON.stringify(next));
+          } catch {
+            throw Error('Browser storage full. Download the plan JSON or remove a saved snapshot.');
+          }
+        log = next;
+        updateLog();
+      }
+      closeBox();
+      toast(memoryOnly ? 'Saved for this session only.' : 'Plan saved locally.');
+    } catch (e) {
+      failUI(e);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+function plans() {
+  show(
+    'Saved plans',
+    `<p>${remote ? 'Local SQLite history' : 'Local browser history'}. Load a snapshot to restore the exact orders, objective, budget and selections. Use JSON to move the plan between devices.</p><div class="actions"><button class="outline" data-download="json">Export current JSON</button></div><label>Load plan from JSON<input id="restore" type="file" accept=".json,application/json"></label>${log.length ? log.map((r, i) => `<div class="savedrow"><b>${esc(r.label)}</b><p>${esc(new Date(r.date).toLocaleString())} · ${num(r.mean)} expected · ${money(r.cost)} freight · ${fmt(r.hit)} full build</p><div class="minor">${esc(r.notes)}</div><button data-load="${i}">Load plan →</button>${remote ? '' : `<button data-remove="${i}">Remove</button>`}</div>`).join('') : '<p>No snapshots yet. Use Save plan to capture a decision.</p>'}`,
+  );
+  $('restore').onchange = async (e) => {
+    try {
+      let file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 700000) throw Error('Plan file too large.');
+      let value = JSON.parse(await file.text());
+      restore(value);
+    } catch (error) {
+      failUI(error);
+    }
+  };
+}
+function restore(r) {
+  if (r.version != null && r.version !== 1) throw Error('Unsupported snapshot version.');
+  if (!r.config || !Number.isInteger(r.bits)) throw Error('Use an Airbridge JSON snapshot.');
+  const config = Object.fromEntries(Object.keys(A.config).map((k) => [k, r.config[k]]));
+  for (let k of ['budget', 'days', 'target'])
+    if (typeof config[k] !== 'number') throw Error('Invalid plan settings.');
+  if (config.history === A.demoHistory) config.history = '';
+  use(config, r.bits);
+  if (r.bits === best().bits) {
+    manual = null;
+    draw();
+  }
+  closeBox();
+  toast('Snapshot restored.');
+}
+$('save').onclick = save;
+$('model').onclick = method;
+$('saved').onclick = plans;
+$('edit').onclick = () => edit(false);
+$('import').onclick = () => edit(true);
+$('export').onclick = exportCSV;
+$('close').onclick = closeBox;
+$('reset').onclick = () => {
+  manual = null;
+  draw();
+};
+$('restart').onclick = () => {
+  use({ ...A.config });
+  toast('Synthetic example restored.');
+};
+$('clear').onclick = () => {
+  selected = null;
+  draw();
+};
+$('budget').oninput = (e) => setBudget(+e.target.value);
+$('cash').onchange = (e) => {
+  if (e.target.value === '') return (e.target.value = c.budget);
+  setBudget(+e.target.value);
+  e.target.value = c.budget;
+};
+$('cash').onkeydown = (e) => {
+  if (e.key === 'Enter') e.target.blur();
+};
+$('objective').onchange = (e) => {
+  c.objective = e.target.value;
+  manual = null;
+  draw();
+};
+function scrub(e) {
+  let rec = $('graph').getBoundingClientRect(),
+    v = Math.round(
+      Math.max(0, Math.min(1, (e.clientX - rec.left) / rec.width)) * Number($('budget').max),
+    );
+  setBudget(v);
+}
+$('graph').onpointerdown = (e) => {
+  if (e.button !== 0) return;
+  $('graph').setPointerCapture(e.pointerId);
+  scrub(e);
+};
+$('graph').onpointermove = (e) => {
+  if ($('graph').hasPointerCapture(e.pointerId)) scrub(e);
+};
+$('assembly').onkeydown = (e) => {
+  if (e.target.hasAttribute('data-layer') && ['Enter', ' '].includes(e.key)) {
+    e.preventDefault();
+    e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  }
+};
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('button,[data-layer]');
+  if (!el || el.disabled) return;
+  const d = el.dataset;
+  try {
+    if ('layer' in d) {
+      selected = selected === +d.layer ? null : +d.layer;
+      draw();
+      $('assembly').querySelector(`[data-layer="${d.layer}"]`).focus({ preventScroll: true });
+      set('clear', selected === null ? 'Select a part' : 'Clear filter ×');
+      toast(selected === null ? 'Showing all orders' : `Orders filtered: ${s.parts[selected].name}`);
+    }
+    if ('clear' in d) {
+      selected = null;
+      draw();
+    }
+    if ('add' in d) setBudget(+d.add);
+    if ('dismiss' in d) closeBox();
+    if ('info' in d) info(+d.info);
+    if ('switch' in d) {
+      const i = +d.switch,
+        alt = s.plans[current().bits ^ (1 << i)];
+      if (alt.cost > c.budget)
+        return toast(`Over budget by ${money(alt.cost - c.budget)}. Remove another upgrade first.`);
+      if ($('modal').open) closeBox();
+      manual = alt.bits === best().bits ? null : alt.bits;
+      draw();
+      $('table').querySelector(`[data-switch="${i}"]`)?.focus({ preventScroll: true });
+    }
+    if (d.download === 'sample') download('orders.csv', A.sample);
+    if (d.download === 'history' || d.download === 'exampleHistory')
+      download('history.csv', (d.download === 'history' && c.history) || A.demoHistory);
+    if (d.download === 'json')
+      download(
+        'airbridge-plan.json',
+        JSON.stringify({ version: 1, config: c, bits: current().bits }, null, 2),
+        'application/json',
+      );
+    if ('load' in d) {
+      const r = log[+d.load];
+      restore(remote ? await api('plans/' + r.id) : r);
+    }
+    if ('remove' in d && !remote) {
+      const next = log.filter((_, i) => i !== +d.remove);
+      if (!memoryOnly) localStorage.setItem('airbridge.v1', JSON.stringify(next));
+      log = next;
+      updateLog();
+      plans();
+    }
+  } catch (err) {
+    failUI(err);
+  }
+});
+draw();
+readLog();
+
+</script>
+  </body>
+</html>
