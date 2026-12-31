@@ -6,7 +6,7 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R] >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R] /Contents 6 0 R >>
 endobj
 4 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -15,112 +15,122 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 7740 >>
+<< /Length 7560 >>
 stream
 BT /F2 20.00 Tf 1 0 0 1 251.92 742.00 Tm (ALEX XIAO) Tj ET
 BT /F1 8.80 Tf 1 0 0 1 70.26 726.40 Tm (Berkeley, CA | \(669\) 207-7781 | alexxiao1227@gmail.com | linkedin.com/in/alex-xiao-a17375232 | alexxiao1227.github.io) Tj ET
-BT /F2 10.00 Tf 1 0 0 1 33.00 690.26 Tm (EDUCATION) Tj ET
-0.5 w 33 687.36 m 579 687.36 l S
-BT /F2 9.40 Tf 1 0 0 1 33.00 670.96 Tm (University of California, Berkeley) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 501.23 671.56 Tm (Expected May 2028) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 33.00 655.67 Tm (B.A. Industrial Engineering & Operations Research \(IEOR\)) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 643.07 Tm (Relevant Coursework: Machine Learning & Data Analytics; Database Systems; Linear Optimization & Network Flows; Forecasting & Quality) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 632.59 Tm (Control; Simulation Modeling; Data Science \(Data 8\); Programming \(Data C88C\)) Tj ET
-BT /F2 10.00 Tf 1 0 0 1 33.00 607.92 Tm (PROFESSIONAL EXPERIENCE) Tj ET
-0.5 w 33 605.02 m 579 605.02 l S
-BT /F2 9.40 Tf 1 0 0 1 33.00 588.62 Tm (Tesla | Power Electronics Purchasing Intern \(Incoming\)) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 496.33 589.22 Tm (Jan 2027 - May 2027) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 573.34 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 573.34 Tm (Selected by two Tesla purchasing teams \(Power Electronics; Vehicle & Merchandise Accessories\); joining Power Electronics) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 562.03 Tm (Purchasing for Spring 2027.) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 546.72 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 546.72 Tm (Will own day-to-day purchase order, shipment and delivery tracking for power electronics components, lead independent NPI) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 535.42 Tm (and resourcing projects, and build should-cost models and directed-buy pricing for Tier 2 and Tier 3 components.) Tj ET
-BT /F2 9.40 Tf 1 0 0 1 33.00 520.22 Tm (Salesforce | AI Optimization Intern) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 497.30 520.82 Tm (Jun 2026 - Aug 2026) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 504.93 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 504.93 Tm (Engineered an API-based HackerRank-to-Google Sheets integration using Google Apps Script, eliminating 36,500 manual) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 493.62 Tm (clicks and saving ~1,800 hours annually; deployed across AI Builder, APM, and SWE hiring pipelines in AMER, LATAM,) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 482.32 Tm (EMEA, and India.) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 467.01 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 467.01 Tm (Authored competitive intelligence and a Campus Ambassador proposal spanning 8 competitors and 6 partner schools, directly) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 455.71 Tm (informing a budget ask presented to Salesforce CEO Marc Benioff and shaping recruiting strategy for the 2027 season.) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 440.40 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 440.40 Tm (Prototyped agentic solutions using the Claude API and Agentforce, scoped use cases with stakeholders, and delivered an AI) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 429.10 Tm (Recommendation Playbook with a live proof-of-concept agent demonstration; earned Salesforce Agentblazer Champion) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 417.79 Tm (certification.) Tj ET
-BT /F2 9.40 Tf 1 0 0 1 33.00 402.59 Tm (Nike | Supply Chain & Procurement Analyst) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 503.18 403.19 Tm (Aug 2026 - Present) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 387.30 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 387.30 Tm (Mapped Tier 1-4 apparel supplier networks for Cal Athletics by cleaning a 3,197-row factory disclosure database, reconciling it) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 376.00 Tm (against Nike's 712-location 2026 Manufacturing Map, and linking SKUs to candidate assembly facilities via bill-of-lading data to) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 364.69 Tm (expose sourcing dependencies and traceability gaps.) Tj ET
-BT /F2 9.40 Tf 1 0 0 1 33.00 349.49 Tm (Ditto | Founding Head of Growth & Regional Product Manager, NorCal) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 497.80 350.09 Tm (Jun 2025 - Mar 2026) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 334.20 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 334.20 Tm (Scaled California outreach and onboarding, growing acquisition to 150,000+ organic users across 15+ U.S. colleges within two) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 322.90 Tm (semesters.) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 307.59 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 307.59 Tm (Synthesized 25 student interviews and funnel analysis to prioritize local date recommendations; secured CEO buy-in and) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 296.29 Tm (scoped the MVP with engineering, increasing date-confirmation rates from 10% to 12% and week 4 retention from 20% to 23%.) Tj ET
-BT /F2 9.40 Tf 1 0 0 1 33.00 281.08 Tm (Jobright | Product Growth and Events) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 505.14 281.68 Tm (Oct 2026 - Present) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 265.80 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 265.80 Tm (Helped grow Jobright from 2M to 3M+ users with growth content campaigns and on-the-ground events; organized an SF Tech) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 254.49 Tm (Week showcase drawing 1,000+ applicants, 200+ vetted AI builders, and 16 startups representing $25B+ in combined) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 243.19 Tm (valuation.) Tj ET
-BT /F2 9.40 Tf 1 0 0 1 33.00 227.98 Tm (Launchpoint | Campaign Manager) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 503.18 228.58 Tm (Sep 2026 - Present) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 212.70 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 212.70 Tm (Managed UGC creator campaigns for Pump.fun and Suno, driving 10M+ organic views, 365K+ engagements and 13.4K+) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 201.39 Tm (creator posts on about $116K of creator spend.) Tj ET
-BT /F2 9.40 Tf 1 0 0 1 33.00 186.19 Tm (Polymath Arena | Co-founder, Head of Product) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 498.77 186.79 Tm (Jun 2025 - Jun 2026) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 34.00 170.90 Tm (•) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 170.90 Tm (Co-founded gamified SAT/ACT prep platform; scaled to 10,000 students, 500K+ site visitors, 15M+ organic views, 6.2% churn,) Tj ET
-BT /F1 9.50 Tf 1 0 0 1 44.00 159.59 Tm (and $20K MRR with $500/mo burn and 2.5% paid conversion. Advised by Sal Khan, founder of Khan Academy.) Tj ET
-BT /F2 10.00 Tf 1 0 0 1 33.00 137.79 Tm (SKILLS & CERTIFICATIONS) Tj ET
-0.5 w 33 134.89 m 579 134.89 l S
-BT /F1 8.80 Tf 1 0 0 1 33.00 119.09 Tm (Product & Growth: product strategy, user research, A/B testing, funnel and retention analysis, go-to-market, competitive analysis, PRDs) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 104.62 Tm (Supply Chain & Operations: procurement, strategic sourcing, supplier management, cost modeling, NPI, spend analysis, traceability, Scope) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 94.15 Tm (3 emissions, linear programming, forecasting, process improvement) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 79.67 Tm (Technical: Python \(Pandas, NumPy\), SQL, Java, Advanced Excel, Tableau, Google Apps Script, REST APIs, Claude API, Agentforce, LLM) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 69.20 Tm (agent prototyping, Git/GitHub) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 54.73 Tm (Certifications: Salesforce Agentblazer Champion; Anthropic Building with the Claude API, Claude Code in Action; Google Project) Tj ET
-BT /F1 8.80 Tf 1 0 0 1 33.00 44.26 Tm (Management | Fluent in Mandarin) Tj ET
-BT /F1 8.8 Tf 1 0 0 1 211 714 Tm (Interactive projects:) Tj ET
-q 0.035 0.24 0.45 rg 0.035 0.24 0.45 RG BT /F2 8.8 Tf 1 0 0 1 299 714 Tm (Seatline) Tj ET 0.4 w 299 712.6 m 333 712.6 l S Q
-BT /F1 8.8 Tf 1 0 0 1 344 714 Tm (|) Tj ET
-q 0.035 0.24 0.45 rg 0.035 0.24 0.45 RG BT /F2 8.8 Tf 1 0 0 1 357 714 Tm (Beamline) Tj ET 0.4 w 357 712.6 m 396 712.6 l S Q
+BT /F2 10.00 Tf 1 0 0 1 33.00 700.73 Tm (EDUCATION) Tj ET
+0.5 w 33 697.83 m 579 697.83 l S
+BT /F2 9.40 Tf 1 0 0 1 33.00 681.43 Tm (University of California, Berkeley) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 501.23 682.03 Tm (Expected May 2028) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 33.00 666.14 Tm (B.A. Industrial Engineering & Operations Research \(IEOR\)) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 33.00 653.54 Tm (Relevant Coursework: Linear Optimization & Network Flows, Forecasting & Quality Control, Simulation Modeling, Database Systems) Tj ET
+BT /F2 10.00 Tf 1 0 0 1 33.00 628.87 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+0.5 w 33 625.96 m 579 625.96 l S
+BT /F2 9.40 Tf 1 0 0 1 33.00 609.56 Tm (Nike | Supply Chain & Procurement Analyst) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 495.84 610.16 Tm (Sep 2026 - Dec 2026) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 594.28 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 594.28 Tm (Independently built a JavaScript pipeline to reconcile 3,197 supplier disclosures with 719 locations on Nike's October 2026) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 582.97 Tm (Manufacturing Map. Ran 37 automated checks on supplier and location data.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 567.67 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 567.67 Tm (Mapped Tiers 1-4 of the Cal Athletics apparel supply chain. Linked SKUs to potential assembly sites using bills of lading and) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 556.36 Tm (flagged 6 candidate factories for verification using garment tags, factory markings and origin records.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 541.06 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 541.06 Tm (Reconciled 31 line items across two orders for 360 garments. Showed Cal Athletics leadership and a Nike supplier that 4 of 8) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 529.75 Tm (SKUs lacked tag samples and accounted for $4,320 of $7,200 in merchandise \(60%\).) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 514.45 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 514.45 Tm (Built supplier decision matrices comparing cost, quality, lead time, capacity, geographic resilience and ESG performance.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 503.14 Tm (Worked directly with vendors to identify sourcing improvements.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 487.84 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 487.84 Tm (Developed an interactive JavaScript planner to prioritize 12 tasks by merchandise value and missing data under time and) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 476.53 Tm (dependency constraints. Checked its binary optimization results against an independent solver in 100 tests.) Tj ET
+BT /F2 9.40 Tf 1 0 0 1 33.00 461.33 Tm (Salesforce | AI Optimization Intern) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 497.30 461.93 Tm (Jun 2026 - Aug 2026) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 446.04 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 446.04 Tm (Built and deployed a Google Apps Script integration that synced HackerRank scores to Google Sheets every 5 minutes. Timed) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 434.74 Tm (manual entry and estimated savings of 36,500 clicks and ~1,800 hours per year. A manager validated both estimates.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 419.43 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 419.43 Tm (Fixed a production sync that failed when recruiters reordered columns. Replaced fixed column numbers with header names,) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 408.13 Tm (tested the change on a copy of the sheet and deployed the fix.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 392.82 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 392.82 Tm (Created 3 real-time hiring dashboards for a VP and managers to track interview pass rates and offers.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 377.52 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 377.52 Tm (Prioritized automation with recruiters and built tools used by 30+ people across AMER, LATAM, EMEA and India.) Tj ET
+BT /F2 9.40 Tf 1 0 0 1 33.00 362.31 Tm (Ditto | Founding Head of Growth & Regional Product Manager, NorCal) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 497.80 362.91 Tm (Jun 2025 - Mar 2026) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 347.03 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 347.03 Tm (Led California outreach and onboarding as Ditto reached 150,000+ organic users across 15+ U.S. colleges in two semesters.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 331.72 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 331.72 Tm (Led the launch of local date recommendations after analyzing 25 student interviews and funnel data. Scoped the MVP with) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 320.42 Tm (engineering. The date confirmation rate rose from 10% to 12% and week 4 retention from 20% to 23%.) Tj ET
+BT /F2 9.40 Tf 1 0 0 1 33.00 305.21 Tm (Launchpoint | Campaign Manager) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 503.18 305.81 Tm (Sep 2026 - Present) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 289.93 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 289.93 Tm (Managed Pump.fun and Suno campaigns with approximately $116K in creator spend, generating 10M+ organic views and) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 278.62 Tm (365K+ engagements. Reduced campaign acquisition costs by about 44%, from $8 to $4.50.) Tj ET
+BT /F2 9.40 Tf 1 0 0 1 33.00 263.42 Tm (Tesla | Power Electronics Purchasing Intern \(Incoming\)) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 496.33 264.02 Tm (Jan 2027 - May 2027) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 248.13 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 248.13 Tm (Will track purchase orders, shipments and deliveries for high-voltage power electronics, lead new product introduction and) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 236.82 Tm (resourcing projects, and build should-cost models for Tier 2 and Tier 3 components.) Tj ET
+BT /F2 10.00 Tf 1 0 0 1 33.00 215.02 Tm (HARDWARE PROJECT) Tj ET
+0.5 w 33 212.12 m 579 212.12 l S
+BT /F2 9.40 Tf 1 0 0 1 33.00 195.72 Tm (VEX Robotics Team 6374A | Builder & Engineering Notebook Lead) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 500.24 196.32 Tm (Aug 2022 - Jul 2024) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 180.43 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 180.43 Tm (Traced drivetrain jams to loose fasteners. Ran a controlled impact test with 7 trials per nut type, switched from KEPS nuts to) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 169.13 Tm (lock nuts and added a pre-match check for loose fasteners.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 34.00 153.82 Tm (•) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 153.82 Tm (Documented test data and redesigns in the engineering notebook. The team won the Arts Division Inspire Award at the 2023) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 44.00 142.52 Tm (VEX Robotics World Championship.) Tj ET
+BT /F2 10.00 Tf 1 0 0 1 33.00 120.71 Tm (SKILLS & CERTIFICATIONS) Tj ET
+0.5 w 33 117.81 m 579 117.81 l S
+BT /F1 8.80 Tf 1 0 0 1 33.00 102.01 Tm (Supply Chain: strategic sourcing, procurement, supplier selection, cost modeling, spend analysis, traceability, forecasting, NPI) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 33.00 87.54 Tm (Technical: Python \(Pandas, NumPy\), SQL, JavaScript, Advanced Excel, Tableau, Google Apps Script, REST APIs, Git/GitHub) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 33.00 73.07 Tm (Product & Operations: A/B testing, funnel analysis, release planning, root cause analysis, process improvement, workflow automation) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 33.00 58.60 Tm (Certifications: Google Project Management, Salesforce Agentblazer Champion | Fluent in Mandarin) Tj ET
+BT /F1 8.80 Tf 1 0 0 1 33.00 44.13 Tm (Interactive projects: Seatline | Beamline) Tj ET
 endstream
 endobj
 7 0 obj
-<< /Type /Annot /Subtype /Link /Rect [299 712 333 724] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/seatline.html) >> >>
+<< /Type /Annot /Subtype /Link /Rect [127.79 724.40 189.95 735.40] /Border [0 0 0] /A << /S /URI /URI (tel:+16692077781) >> >>
 endobj
 8 0 obj
-<< /Type /Annot /Subtype /Link /Rect [357 712 396 724] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/beamline.html) >> >>
+<< /Type /Annot /Subtype /Link /Rect [195.14 724.40 298.01 735.40] /Border [0 0 0] /A << /S /URI /URI (mailto:alexxiao1227@gmail.com) >> >>
 endobj
 9 0 obj
-<< /Type /Annot /Subtype /Link /Rect [454 724.4 542 736.4] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/) >> >>
+<< /Type /Annot /Subtype /Link /Rect [303.19 724.40 448.01 735.40] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/alex-xiao-a17375232/) >> >>
 endobj
 10 0 obj
-<< /Type /Annot /Subtype /Link /Rect [306 724.4 449 736.4] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/alex-xiao-a17375232/) >> >>
+<< /Type /Annot /Subtype /Link /Rect [453.19 724.40 542.75 735.40] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [110.74 42.13 144.54 53.13] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/seatline.html) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [149.72 42.13 188.40 53.13] /Border [0 0 0] /A << /S /URI /URI (https://alexxiao1227.github.io/beamline.html) >> >>
+endobj
+13 0 obj
+<< /Title (Alex Xiao | Resume) /Author (Alex Xiao) >>
 endobj
 xref
-0 11
+0 14
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000286 00000 n 
-0000000383 00000 n 
-0000000485 00000 n 
-0000008276 00000 n 
-0000008434 00000 n 
-0000008592 00000 n 
-0000008741 00000 n 
+0000000300 00000 n 
+0000000397 00000 n 
+0000000499 00000 n 
+0000008111 00000 n 
+0000008253 00000 n 
+0000008408 00000 n 
+0000008582 00000 n 
+0000008740 00000 n 
+0000008909 00000 n 
+0000009078 00000 n 
 trailer
-<< /Size 11 /Root 1 0 R >>
+<< /Size 14 /Root 1 0 R /Info 13 0 R >>
 startxref
-8908
+9148
 %%EOF
