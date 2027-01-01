@@ -1115,7 +1115,30 @@ dialog p {
 }
 @media(max-width:370px){.tiny select{max-width:145px;width:140px;padding:0 5px}.planner .labelrow{flex-wrap:wrap}#what{font-size:14px}.layer text:first-of-type{font-size:17px}}
 </style>
-  </head>
+  <style id="link-ink">/* Keep all link names native and all decorative marks out of the accessibility tree. */
+a[data-link-ink]>.lx-icon,svg.lx-icon{display:inline-block;width:1.16em;height:1.16em;vertical-align:-.2em;flex:none;pointer-events:none;color:inherit;transition:transform .19s ease}
+a[data-link-ink]>.lx-icon{margin-inline-end:.48em}
+a[data-link-ink],#home .names a[data-link-ink]{gap:0}
+a[data-link-ink=line],#home .names a[data-link-ink=line],.storylinks a[data-link-ink=line]{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 33%,transparent);text-decoration-thickness:1px;text-underline-offset:.31em;transition:color .18s ease,text-decoration-color .19s ease,text-underline-offset .19s ease}
+a[data-link-ink=line]:is(:hover,:focus-visible),#home .names a[data-link-ink]:is(:hover,:focus-visible),.storylinks a[data-link-ink]:is(:hover,:focus-visible){text-decoration-color:currentColor;text-underline-offset:.21em}
+a[data-link-ink]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#home .names a[data-link-ink] .lx-icon{color:var(--gold-2);opacity:.95;width:1.15em;height:1.15em}
+#home .copy a.plain .lx-icon{color:var(--gold-2);height:1.32em;width:1.32em}
+#home .actions a.pill .lx-icon{display:inline-block}
+#home .names a[data-link-ink=line],.hero-actions a[data-link-ink],.copy .actions a[data-link-ink=line],.bar a.touch[data-link-ink]{text-decoration-color:transparent}
+#home .names a[data-link-ink=line]:is(:hover,:focus-visible),.copy .actions a[data-link-ink=line]:is(:hover,:focus-visible),.bar a.touch[data-link-ink]:is(:hover,:focus-visible){text-decoration-color:currentColor}
+#home .names a[data-link-ink=line]:hover .lx-icon,.touch[data-link-ink]:hover .lx-icon,.plain[data-link-ink]:hover .lx-icon,.pill[data-link-ink]:hover .lx-icon{transform:translateY(-1px)}
+.book .turn{padding:0}.book .turn .lx-icon{width:61%;height:61%;stroke-width:1.8}.book:is(:hover,:focus-visible) .turn{transform:scale(1.07)}
+.byline i .lx-icon{width:18px;height:18px;vertical-align:middle}.byline button:hover i{transform:none}
+.study-link .lx-icon{margin-left:8px}.study-link:hover .lx-icon{transform:scale(1.1)}
+#home .actions .pill .lx-icon{margin-right:.56em}.hero .hero-growth .lx-icon,.hero-actions .lx-icon{width:17px;height:17px}
+@media(max-width:520px){#home .names a[data-link-ink] .lx-icon{margin-right:.34em}#home .copy .actions a.pill svg.lx-icon,.nav a.myResume .lx-icon,.hero-actions .btn .lx-icon{display:none}#home .copy .actions a.plain .lx-icon{margin-right:.34em;width:1.15em;height:1.15em}}
+@media(prefers-reduced-motion:reduce){a[data-link-ink],a[data-link-ink] .lx-icon,svg.lx-icon,#home .names a[data-link-ink=line]{transition:none!important}a[data-link-ink]:hover .lx-icon,.study-link:hover .lx-icon{transform:none!important}}
+#home .copy .actions a[data-link-ink],.storylinks a[data-link-ink],.bar .touch[data-link-ink],.base .plain[data-link-ink],#contact .actions a[data-link-ink]{gap:0}
+@media(max-width:760px){#home .names.wrap{grid-template-columns:max-content max-content;justify-content:space-between;column-gap:4px}#home .names.wrap a[data-link-ink]{justify-content:flex-start}}
+@media(max-width:345px){#home .names.wrap{font-size:11.8px}}
+@media(max-width:310px){#home .names.wrap{grid-template-columns:1fr;justify-items:start}}
+</style></head>
   <body id="top">
     <header>
       <nav>
@@ -1138,7 +1161,7 @@ dialog p {
         </div>
         <div class="actions">
           <button id="edit" class="outline">Edit build</button
-          ><button id="save" class="primary">Save plan <span>↗</span></button>
+          ><button id="save" class="primary">Save plan</button>
         </div>
       </div>
       <div class="workspace">
@@ -1231,7 +1254,7 @@ dialog p {
           <div id="compare"></div>
         </div>
       </section>
-      <footer><div><a style="color:var(--a);text-decoration:none" href="index.html#airbridge">← Alex Xiao’s portfolio</a><br><span id="foot"></span></div><button id="restart">Reset example</button></footer>
+      <footer><div><a style="color:var(--a);text-decoration:none" href="index.html#airbridge" data-link-ink="line">Alex Xiao’s portfolio</a><br><span id="foot"></span></div><button id="restart">Reset example</button></footer>
     </main>
     <dialog id="modal" aria-labelledby="mtitle">
       <div class="modalbar">
@@ -2227,7 +2250,7 @@ function save() {
 function plans() {
   show(
     'Saved plans',
-    `<p>${remote ? 'Local SQLite history' : 'Local browser history'}. Load a snapshot to restore the exact orders, objective, budget and selections. Use JSON to move the plan between devices.</p><div class="actions"><button class="outline" data-download="json">Export current JSON</button></div><label>Load plan from JSON<input id="restore" type="file" accept=".json,application/json"></label>${log.length ? log.map((r, i) => `<div class="savedrow"><b>${esc(r.label)}</b><p>${esc(new Date(r.date).toLocaleString())} · ${num(r.mean)} expected · ${money(r.cost)} freight · ${fmt(r.hit)} full build</p><div class="minor">${esc(r.notes)}</div><button data-load="${i}">Load plan →</button>${remote ? '' : `<button data-remove="${i}">Remove</button>`}</div>`).join('') : '<p>No snapshots yet. Use Save plan to capture a decision.</p>'}`,
+    `<p>${remote ? 'Local SQLite history' : 'Local browser history'}. Load a snapshot to restore the exact orders, objective, budget and selections. Use JSON to move the plan between devices.</p><div class="actions"><button class="outline" data-download="json">Export current JSON</button></div><label>Load plan from JSON<input id="restore" type="file" accept=".json,application/json"></label>${log.length ? log.map((r, i) => `<div class="savedrow"><b>${esc(r.label)}</b><p>${esc(new Date(r.date).toLocaleString())} · ${num(r.mean)} expected · ${money(r.cost)} freight · ${fmt(r.hit)} full build</p><div class="minor">${esc(r.notes)}</div><button data-load="${i}">Load plan</button>${remote ? '' : `<button data-remove="${i}">Remove</button>`}</div>`).join('') : '<p>No snapshots yet. Use Save plan to capture a decision.</p>'}`,
   );
   $('restore').onchange = async (e) => {
     try {
