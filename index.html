@@ -2633,7 +2633,7 @@ function scene(enter,source){
  const toTable=enter?!forward:forward,w=innerWidth,h=innerHeight,X=w/2,Y=h/2,small=w<=730;
  const layer=document.createElement('div');layer.className='rift-screen';layer.innerHTML='<div class="void"></div><canvas aria-hidden="true"></canvas><button class="skip-rift" type="button">Skip animation</button>';document.body.appendChild(layer);root.classList.add('rift-moving');
  const shade=layer.firstElementChild,button=layer.querySelector('button'),canvas=layer.querySelector('canvas'),ctx=canvas.getContext('2d'),ratio=Math.min(devicePixelRatio||1,1.6,Math.sqrt(1680000/(w*h)));canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.scale(ratio,ratio);
- const parked=[],pose=(node,values)=>{if(!node)return;const a=node.animate(values,{duration:1000,fill:'both',easing:'linear'});a.pause();a.currentTime=0;parked.push(a);return a};
+ const starts=[],parked=[],pose=(node,values)=>{if(!node)return;const a=node.animate(values,{duration:1000,fill:'both',easing:'linear'});a.pause();a.currentTime=0;parked.push(a);return a};
  let oldFocus=document.activeElement,cleaned=false,done=false,raf,timeout,first,skip,render,total,holder,veil;const finish=()=>{if(cleaned)return;cleaned=true;cancelAnimationFrame(raf);clearTimeout(timeout);clearTimeout(goTimer);for(const a of parked)a.cancel();layer.remove();root.classList.remove('rift-moving','rift-deal');delete root.dataset.rift;window.removeEventListener('keydown',hot,true);window.removeEventListener('wheel',skip);media.removeEventListener('change',skip);if(active?.layer===layer)active=null};
  function jump(fast=false){if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(timeout);try{sessionStorage.setItem('ax-cross',JSON.stringify({skip:fast,time:Date.now(),to:toTable?'growth':'engineering'}))}catch{}shade.style.opacity='1';canvas.style.opacity=0;layer.querySelectorAll('.seed,.nebula').forEach(n=>n.remove());goTimer=setTimeout(finish,3500);location.assign(source.href+(location.protocol==='file:'?(fast?'#straight':'#crossing'):''))}
  skip=()=>enter?finish():jump(true);function hot(e){if(['Escape','Enter',' ','Tab'].includes(e.key)){if(e.key!=='Tab')e.preventDefault();skip()}}
@@ -2656,29 +2656,50 @@ function scene(enter,source){
   if(!ending){all('.pcard').forEach((el,i)=>{let [x,y]=point(el.getBoundingClientRect());animate(el,[{opacity:1,translate:'0 0',scale:'1',rotate:'0deg',easing:pull},{opacity:1,offset:.65},{opacity:0,translate:`${X-x}px ${Y-y}px`,scale:'.22',rotate:`${-52+i*9}deg`}],.034*(4-i),.55+.025*(4-i))});animate($('.tableau .flight'),[{scale:'1',opacity:1},{scale:'.3',opacity:0,rotate:'-20deg'}],0,.32)}
   render=t=>{const u=out(phase(t,.02,.51)),v=ease(phase(t,.4,.97)),x=lerp(xx,X,u),y=lerp(yy,Y,u);shade.style.opacity=ease(phase(t,ending?.03:.15,.54));tunnel(ctx,w,h,X,Y,t,ease(phase(t,.14,.55))*(1-ease(phase(t,.72,1))),t<.67,false);rec(x,y,lerp(start,1,u)*(1-v*.98),lerp(ending?13:7,-11,u)+44*v,ending?0:lerp(88,0,u),ease(phase(t,ending?0:.17,ending?.19:.42))*(1-ease(phase(t,.74,.94))),phase(t,.1,.69))};
  }else{
-  total=toTable?1500:1290;root.classList.add('rift-deal');
+  total=toTable?1340:1220;root.classList.add('rift-deal');
   const target=toTable?$('#goldcard'):$('.portrait-trigger'),[tx,ty]=point(target.getBoundingClientRect()),fx=clamp(tx/w)*w,fy=Math.min(h*.85,ty),X0=X,Y0=Y;
-  const reveal=(node,a,b,dy=20)=>animate(node,[{opacity:0,translate:`0 ${dy}px`,easing:smooth},{opacity:1,translate:'0 0'}],a,b);
+  // Native, synchronized tracks. The canvas clock no longer seeks the orbit every frame.
+  const glide=(node,keys,a,b)=>{if(!node)return;const motion=node.animate(keys,{duration:(b-a)*total,delay:a*total,easing:'linear',fill:'both'});parked.push(motion);motion.pause();motion.currentTime=0;starts.push(motion)};
+  const arrive=(el,dx,dy,tilt,a,b)=>{
+   // A single uninterrupted translation. Scaling and fading can't restart the movement curve.
+   glide(el,[{translate:dx+'px '+dy+'px',rotate:tilt+'deg',easing:'cubic-bezier(.32,.06,.19,1)'},{translate:'0px 0px',rotate:'0deg'}],a,b);
+   glide(el,[{scale:toTable?'.29':'.07',easing:'cubic-bezier(.18,.58,.2,1)'},{scale:'1'}],a,b-.055);
+   glide(el,[{opacity:0},{opacity:1}],a,a+.15);
+  };
+  const reveal=(node,a,b,dy=20)=>glide(node,[{opacity:0,translate:`0 ${dy}px`,easing:smooth},{opacity:1,translate:'0 0'}],a,b);
   if(toTable){
-   const rec=card();all('.pcard').forEach((el,i)=>{const [x,y]=point(el.getBoundingClientRect()),dx=X-x,dy=Y-y,deg=-32+i*14;
-    animate(el,[{translate:`${dx}px ${dy}px`,rotate:'-26deg',scale:'.25',opacity:0,easing:smooth},{offset:.15,opacity:1},{offset:.51,translate:`${dx*.68+(i-2)*Math.min(50,w*.076)}px ${dy*.73+Math.abs(i-2)*13-19}px`,rotate:`${deg}deg`,scale:'1.07',opacity:1,easing:'cubic-bezier(.42,0,.12,1)'},{translate:'0 0',rotate:'0deg',scale:'1',opacity:1}],.17+i*.038,.76+i*.035)});
+   const rec=card();const cards=all('.pcard').map(el=>[el,...point(el.getBoundingClientRect())]);
+   cards.forEach(([el,x,y],i)=>{
+    const hero=el===target,a=hero?.245:.15+i*.032;
+    arrive(el,X-x,Y-y,hero?-17:-29+i*9,a,hero?.87:.745+i*.033);
+   });
    reveal($('#home header'),.51,.85,-16);reveal($('.copy'),.46,.87,22);reveal($('.names'),.62,.99);reveal($('.table-controls'),.66,1);reveal($('.logo-cue'),.68,1);
    render=t=>{let f=out(phase(t,0,.3)),q=ease(phase(t,.22,.49));shade.style.opacity=1-ease(phase(t,.19,.54));tunnel(ctx,w,h,X,Y,t,ease(phase(t,0,.16))*(1-ease(phase(t,.25,.6))),true,true);rec(lerp(X,fx,q*.4),lerp(Y,fy,q*.4),.065+.91*f-.27*q,-19+13*f+11*q,-72*(1-f)+90*q,ease(phase(t,.015,.13))*(1-ease(phase(t,.325,.447))),phase(t,.07,.38))};
   }else{
-   const n=$('.build-card');animate(n,[{translate:`${X-tx}px ${Y-ty}px`,rotate:'-12deg',scale:'.06',opacity:0,easing:smooth},{offset:.32,opacity:1},{offset:.54,translate:`${(X-tx)*.84}px ${(Y-ty)*.84}px`,rotate:'-5deg',scale:'1.18',opacity:1,easing:'cubic-bezier(.42,0,.12,1)'},{translate:'0 0',rotate:'0deg',scale:'1',opacity:1}],.08,.82);
+   arrive($('.build-card'),X-tx,Y-ty,-12,.055,.84);
    reveal($('.opener'),.36,.85);reveal($('.nav'),.38,.83,-16);reveal($('.byline'),.54,.98);reveal($('.orbit-note'),.63,1);
    render=t=>{const u=ease(phase(t,.19,.82));shade.style.opacity=1-ease(phase(t,.12,.46));tunnel(ctx,w,h,lerp(X,fx,u),lerp(Y,fy,u),t,ease(phase(t,0,.12))*(1-ease(phase(t,.22,.60))),false,true)};
   }
-  all('.flight .tile').forEach((el,i)=>{const [x,y]=point(el.getBoundingClientRect()),angle=Math.atan2(y-ty,x-tx),dist=Math.min(w,h)*.052;const vx=dist*Math.cos(angle),vy=dist*Math.sin(angle);animate(el,[{translate:`${vx-vy*1.6}px ${vy+vx*1.6}px`,scale:'.18',rotate:'32deg',opacity:0,easing:smooth},{offset:.61,translate:`${vx*.17}px ${vy*.17}px`,scale:'1.065',rotate:'-3deg',opacity:1,easing:smooth},{translate:'0 0',rotate:'0deg',scale:'1',opacity:1}],.63+i*.014,.86+i*.015)})
+  // The tile's translate:-50% -50% centers its origin. Only the inner print
+  // scales/turns, so the running orbit transform never changes radius or phase.
+  const marks=all('.flight .tile').map(el=>[el,...point(el.getBoundingClientRect())]);
+  marks.forEach(([el,x,y],i)=>{
+   const start=(toTable?.44:.395)+.014*i,stop=.824+.015*i;
+   const dx=x-tx,dy=y-ty,shift=(n)=>'calc(-50% + '+n.toFixed(3)+'px)';
+   const from=shift(-.42*dx-.13*dy)+' '+shift(-.42*dy+.13*dx);
+   glide(el,[{translate:from,easing:'cubic-bezier(.21,.67,.24,1)'},{translate:'-50% -50%'}],start,stop);
+   glide(el,[{opacity:0},{opacity:1}],start,start+.14);
+   glide(el.querySelector('.print'),[{scale:'.32',rotate:'13deg',easing:'cubic-bezier(.18,.76,.2,1)'},{scale:'1',rotate:'0deg'}],start,stop);
+  });
  }
  function paint(t){ctx.clearRect(0,0,w,h);tracking.forEach(f=>f(t));render(t)}
- function step(ms){first??=ms;let t=clamp((ms-first)/total);paint(t);if(t===1){enter?finish():jump();return}raf=requestAnimationFrame(step)}
+ function step(ms){if(first===undefined){first=ms;for(const motion of starts){motion.play();motion.startTime=ms}}let t=clamp((ms-first)/total);paint(t);if(t===1){enter?finish():jump();return}raf=requestAnimationFrame(step)}
  active={layer,finish,paint};paint(0);delete root.dataset.rift;
  if(film){window.__cut=paint;return}timeout=setTimeout(()=>enter?finish():jump(),total+1550);raf=requestAnimationFrame(step);
 }
 function clear(){active?.finish();document.querySelectorAll('.rift-screen').forEach(n=>n.remove());root.classList.remove('rift-moving','rift-deal');delete root.dataset.rift}
 addEventListener('pageshow',e=>{if(e.persisted)clear()});addEventListener('pagehide',clear);
-for(const a of all('a[data-cross]')){a.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||media.matches||!Element.prototype.animate||navigator.connection?.saveData)return;if(active){e.preventDefault();return}try{if(location.protocol!=='file:'){sessionStorage.setItem('ax-check','1');sessionStorage.removeItem('ax-check')}scene(false,a);e.preventDefault()}catch{clear()}})}
+for(const a of all('a[data-cross]')){a.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||media.matches||!Element.prototype.animate||navigator.connection?.saveData)return;if(active){e.preventDefault();return}try{if(location.protocol!=='file:'){sessionStorage.setItem('ax-check','1');sessionStorage.removeItem('ax-check')}if(location.protocol.startsWith('http')&&a.origin===location.origin&&![...document.querySelectorAll('link[rel="prefetch"]')].some(l=>l.href===a.href)){const l=document.createElement('link');l.rel='prefetch';l.as='document';l.href=a.href;document.head.append(l)}scene(false,a);e.preventDefault()}catch{clear()}})}
 if(forward&&location.hash==='#content'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
  let moved=false;const stop=()=>moved=true;for(const ev of ['touchstart','wheel','pointerdown','keydown'])window.addEventListener(ev,stop,{passive:true,once:true});
  const center=()=>{if(!moved&&!active&&location.hash==='#content')$('.horizon').scrollIntoView({block:'center',behavior:'instant'})};
