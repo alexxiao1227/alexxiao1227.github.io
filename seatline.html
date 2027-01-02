@@ -286,4 +286,58 @@ if(location.hash==='#decision')requestAnimationFrame(jump);
  }
  for(const name of ['pointerup','pointercancel','lostpointercapture','blur'])window.addEventListener(name,release,name!=='blur');
 })();
-</script></body></html>
+</script><style>
+#sxToggle{color:var(--a);font:600 12px var(--mono);gap:6px;min-width:64px;text-transform:none}
+#sxToggle[aria-expanded=true]{color:white}
+#sxLens{position:absolute;pointer-events:auto;z-index:2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:50%;box-shadow:0 12px 42px #0009,0 0 28px #5fcaff24;background:#07131bf5;outline-offset:4px}
+#sxLens:active{cursor:grabbing}#sxLens:focus-visible,#sxToggle:focus-visible{outline:2px solid var(--a)}
+#sxLens svg{width:100%;display:block;font:16px var(--mono);fill:#edfaff;text-anchor:middle}
+@media(max-width:440px){.seat .artbar #artname{font-size:9px;line-height:1.4;max-width:10em}.seat .artbar #artmode{font-size:10px;gap:5px}#sxToggle{font-size:11px;gap:5px}}
+</style>
+<script>
+(()=>{
+const bar=document.querySelector('.seat .artbar'), host=bar?.parentElement;
+if(!host||document.getElementById('sxToggle'))return;
+bar.insertAdjacentHTML('beforeend',`<button id="sxToggle" aria-expanded="false" aria-controls="sxLens" aria-label="X-ray: inspect modeled contact travel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="9" r="6.6"/><path d="m14 14 5 5M5 9h8M9 5v8"/></svg>X-ray</button>`);
+host.insertAdjacentHTML('beforeend',`<div hidden id="sxLens" tabindex="0" role="group" aria-label="Spring contact schematic, not to scale. Modeled mean travel from the free tip drops from 300 to 220 micrometers, a loss of 80 micrometers. Drag or use arrows to move. Home centers. Escape closes.">
+<svg viewBox="0 0 340 340" aria-hidden="true"><defs>
+<pattern id="sxGrid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 17V0H17" fill="none" stroke="#82dfff" stroke-opacity=".13"/></pattern>
+<pattern id="sxHatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#ffae76" stroke-width="1.4"/></pattern>
+<linearGradient id="sxMetal"><stop stop-color="#174368"/><stop offset=".3" stop-color="#95d9fa"/><stop offset=".45" stop-color="#4286aa"/><stop offset="1" stop-color="#102c41"/></linearGradient></defs>
+<circle cx="170" cy="170" r="169" fill="url(#sxGrid)" stroke="#9bddfa" stroke-width="2"/>
+<circle cx="170" cy="170" r="162" fill="none" stroke="#8edbff" stroke-width="5" pathLength="120" stroke-dasharray=".12 .88" opacity=".65"/>
+<text x="170" y="41" font-size="14" fill="#99dcff">SPRING CONTACT</text><text x="170" y="61">Modeled travel</text>
+<g fill="none" stroke="#a0dcf9"><path d="M145 181V109a18 18 0 0 1 36 0v72" stroke-dasharray="5 4"/><path d="M61 91H267M126 179H297M47 211H209" stroke-opacity=".8"/><path d="M114 91V211m-5-114 5-6 5 6m-10 108 5 6 5-6M209 91V179m-5-82 5-6 5 6m-10 76 5 6 5-6"/></g>
+<text x="229" y="86">Free tip</text>
+<path d="M135 266v-36h12v31h32v-31h12v36Z" fill="url(#sxMetal)" stroke="#80bddd"/>
+<path d="M149 261l28-5-28-6 28-6-28-6" fill="none" stroke="#a1e3ff" stroke-width="3"/>
+<path d="M145 238v-41a18 18 0 0 1 36 0v41h-36" fill="url(#sxMetal)" stroke="#cdf0ff"/>
+<path d="M145 229a18 18 0 0 1 36 0v9h-36Z" fill="#143145" stroke="#d6f2ff" stroke-dasharray="4 3"/>
+<path d="M125 179h76v32h-76z" fill="url(#sxHatch)"/><path d="M125 179h89M125 211h89M210 179v32" fill="none" stroke="#ffae76" stroke-width="2"/>
+<text x="65" y="143">Nominal</text><text x="65" y="164" fill="#99dcff" font-size="18">300 µm</text><text x="266" y="135">Shifted</text><text x="266" y="156" fill="#99dcff" font-size="18">220 µm</text><g fill="#ffb282"><text x="259" y="202" font-size="21" font-weight="bold">80 µm</text><text x="259" y="222">lost</text></g>
+<text x="170" y="285" font-size="14">Schematic · not to scale</text><text x="170" y="305" font-size="14">Drag or use arrows</text></svg></div>`);
+const btn=bar.querySelector('#sxToggle'), lens=host.querySelector('#sxLens');
+let x=.5,y=.5,drag=null,geom;
+const clamp=v=>Math.min(1,Math.max(0,v));
+function place(){const {l,t,w,h}=geom;lens.style.left=l+w*x+'px';lens.style.top=t+h*y+'px'}
+function fit(){if(lens.hidden)return;const m=innerWidth<=800,b=host.getBoundingClientRect(),a=bar.getBoundingClientRect(),c=host.querySelector('.intro').getBoundingClientRect();
+ const l=m?0:Math.max(c.right-b.left+5,innerWidth*.495-b.left),t=m?c.bottom-b.top+2:86,r=b.width,bot=a.top-b.top-3;
+ const d=Math.floor(Math.min(405,r-l,bot-t,m?innerWidth*.84:innerWidth*.32));geom={l,t,w:r-l-d,h:bot-t-d};lens.style.width=d+'px';place()}
+function toggle(on){drag=null;lens.hidden=!on;btn.setAttribute('aria-expanded',String(on));if(on){x=y=.5;fit();lens.focus({preventScroll:true})}else btn.focus({preventScroll:true})}
+btn.onclick=()=>toggle(lens.hidden);
+lens.onkeydown=e=>{if(e.key==='Escape'){toggle(false);return}if(e.key==='Home'){x=y=.5}else{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;x=clamp(x+dir[0]*.1);y=clamp(y+dir[1]*.1)}e.preventDefault();place()};
+lens.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;lens.setPointerCapture(e.pointerId);drag={id:e.pointerId,x,y,a:e.clientX,b:e.clientY}};
+lens.onpointermove=e=>{if(e.pointerId!==drag?.id)return;x=clamp(drag.x+(e.clientX-drag.a)/(geom.w||1));y=clamp(drag.y+(e.clientY-drag.b)/(geom.h||1));place()};
+lens.onlostpointercapture=()=>drag=null;
+new ResizeObserver(fit).observe(host);window.addEventListener('resize',fit);
+})();
+</script>
+<style>
+#plot{position:relative}.ax-gauge{position:absolute;z-index:3;pointer-events:none;background:#ecf7ff;color:#112533;border-radius:7px;font:500 12px/1.45 var(--mono,monospace);padding:8px 11px;box-shadow:0 4px 18px #0005;white-space:pre;left:0;top:0;opacity:0}.ax-gauge.live{opacity:1}
+@media(prefers-reduced-motion:no-preference){.ax-gauge.live{transition:transform .17s cubic-bezier(.16,.82,.25,1),opacity .1s}#sxLens:not([hidden]) svg{animation:axOpen .42s cubic-bezier(.18,.8,.28,1)}#sxLens:not([hidden]) g[stroke] path:not([stroke-dasharray]){animation:axPen .82s ease-out both}@keyframes axPen{from{stroke-dasharray:680;stroke-dashoffset:680}to{stroke-dasharray:680;stroke-dashoffset:0}}@keyframes axOpen{from{opacity:.2;clip-path:circle(10%)}to{opacity:1;clip-path:circle(51%)}}}
+</style><script>(()=>{
+const graph=document.getElementById('plot');if(!graph||typeof D==='undefined'||!D.cap)return;let tip=document.createElement('span');tip.className='ax-gauge';tip.setAttribute('aria-hidden','true');graph.append(tip);const hide=()=>tip.classList.remove('live');
+function track(e){if(e.pointerType==='touch')return;const svg=graph.querySelector('svg'),cell=e.target.closest('rect');if(!svg||!cell)return;let index=Array.prototype.indexOf.call(svg.querySelectorAll('rect'),cell),row=D.cap[Math.floor(index/11)],pt=row?.cells[index%11];if(!pt)return;let b=cell.getBoundingClientRect(),g=graph.getBoundingClientRect();if(!tip.isConnected)graph.append(tip);tip.textContent='±'+row.radius+' µm  /  SD '+pt.sigma+' µm\n'+(100*pt.service).toFixed(2)+'% service · '+pt.risk.toFixed(1)+' ppm';let x=Math.min(g.width-tip.offsetWidth,Math.max(0,b.left-g.left+(b.width-tip.offsetWidth)/2)),y=b.top-g.top-tip.offsetHeight-7;tip.style.transform='translate('+x+'px,'+y+'px)';tip.classList.add('live')}
+graph.addEventListener('pointermove',track);graph.addEventListener('pointerleave',hide);graph.addEventListener('pointerdown',hide);document.addEventListener('keydown',hide);
+})();</script><script>(()=>{const root=document.getElementById('verdict'),motion=matchMedia('(prefers-reduced-motion:reduce)');if(!root||!window.MutationObserver)return;let last='',anim;function update(){const number=root.querySelector('.result>div:last-child b');if(!number)return;const text=number.textContent;if(last&&last!==text&&!motion.matches&&number.animate){number.style.display='block';number.style.fontVariantNumeric='tabular-nums';anim?.cancel();anim=number.animate([{opacity:.42,transform:'translateY('+(parseFloat(last)>parseFloat(text)?'-':'')+'.35em)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'})}last=text}update();new MutationObserver(update).observe(root,{childList:true})})();</script>
+</body></html>
