@@ -1049,7 +1049,7 @@ input[type=range][data-caught]::-moz-range-thumb{box-shadow:0 0 0 2px #111922,0 
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <nav class="nav glass" aria-label="Primary">
-  <a class="brand" href="#top"><span class="dot"></span>Alex Xiao</a>
+  <a class="brand" href="#top">Alex Xiao</a>
   <ul id="navLinks"><li><a href="#simulations">Simulations</a></li><li><a href="#projects">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#capabilities">Skills</a></li>  </ul>
   <div class="nav-right">
     <button class="kbd-btn" id="cmdkOpen" aria-label="Open command palette" aria-haspopup="dialog" title="Jump anywhere"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span>Jump to</span><kbd>⌘K</kbd></button>
@@ -2932,20 +2932,9 @@ if(window.__viaRift&&!media.matches){try{scene(true)}catch{clear()}}else delete 
 (()=>{const work=document.querySelector('#work');if(!work)return;document.querySelectorAll('a[href="#work"]:not([data-reels])').forEach(a=>a.addEventListener('click',()=>work.querySelector('[data-mode="board"]').click()));})();
 </script><script>(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const watch=new IntersectionObserver(entries=>{for(const {target,isIntersecting} of entries){if(!isIntersecting)continue;watch.unobserve(target);target.classList.add('arrive');target.addEventListener('animationend',()=>target.classList.remove('arrive'),{once:true})}},{threshold:.55});document.querySelectorAll('.glint').forEach(n=>watch.observe(n))})();</script><style id="ax-motion-27">
-.ax-metal{display:inline-block;vertical-align:middle;flex:none;width:41px;height:27px;overflow:visible;filter:drop-shadow(0 1px 2px #0003);pointer-events:none}
-.nav .brand .dot{display:none}.nav .brand{gap:7px}.nav .brand .ax-metal{width:34px;height:24px}.bar .word .ax-metal{width:53px;height:34px;margin:0}.bar .word{gap:5px}footer .eyebrow .ax-metal{display:block;width:65px;height:42px;margin:0 0 22px}
-@media(max-width:510px){.nav .brand .ax-metal{width:29px;height:22px}.bar .word .ax-metal{width:42px;height:29px}}
-@media(max-width:389px){.nav .brand .ax-metal{width:26px}.nav .brand{gap:4px}}
 @media(prefers-reduced-motion:no-preference){.ax-word{display:inline-block;vertical-align:baseline;clip-path:inset(-.15em -.15em -.26em)}.ax-word>b{display:inline-block;font:inherit;letter-spacing:inherit;color:inherit}.ax-arrive .ax-word>b{animation:axRise .69s cubic-bezier(.16,.88,.21,1) both;animation-delay:var(--lag)}@keyframes axRise{from{transform:translateY(107%) skewY(7deg);opacity:0}to{transform:none;opacity:1}}}
 </style><script>(()=>{
-const page=0,rm=matchMedia('(prefers-reduced-motion:reduce)'),host=document.querySelector(['.nav .brand','.bar .word','footer .eyebrow'][page]);
-if(host){const mark=document.createElement('canvas');mark.width=246;mark.height=156;mark.className='ax-metal';mark.setAttribute('aria-hidden','true');const ctx=mark.getContext('2d');if(ctx&&window.Path2D){
-const glyph=new Path2D('M1 47L21 4H32L52 47H40L36 38H18L22 29H32L26 15L12 47Z M36 4H49L57 16L65 4H78L64 24L80 47H67L57 32L52 40L47 29L51 24Z');
-const palette=[['#789ec7','#c9efff','#fff','#7c96b3','#4e688c','#ebfbff','#9cb9d7'],['#b27532','#ffe3a2','#fffbe4','#d1923d','#956022','#fff8c7','#ebb960'],['#b26146','#ffbf84','#fff3d3','#cc6944','#974930','#ffe2b1','#e99b69']][page];
-ctx.scale(3,3);function paint(t){ctx.clearRect(0,0,82,52);ctx.save();ctx.clip(glyph);for(let y=0;y<52;y++){let pos=19*Math.sin(y*.105+t*.79)+9*Math.sin(y*.18-t)+Math.sin(t)*20;let g=ctx.createLinearGradient(pos-55,y,pos+130,y);for(let j=0;j<19;j++)g.addColorStop(j/18,palette[j%6]);ctx.fillStyle=g;ctx.fillRect(0,y,82,1.1)}ctx.restore();ctx.strokeStyle='#fff9';ctx.lineWidth=.48;ctx.stroke(glyph)}
-paint(.4);if(page===1){host.lastChild.nodeType===3&&host.lastChild.remove();host.append(mark)}else host.prepend(mark);
-let raf=0,phase=.4;function sweep(delta=3.8){if(rm.matches)return;cancelAnimationFrame(raf);let start=performance.now(),from=phase;function go(now){let p=Math.max(0,Math.min(1,(now-start)/1080));phase=from+delta*(1-(1-p)**3);paint(phase);if(p<1&&!rm.matches)raf=requestAnimationFrame(go)}raf=requestAnimationFrame(go)}host.addEventListener('pointerenter',()=>sweep());host.addEventListener('focus',()=>sweep());host.addEventListener('pointermove',e=>{if(rm.matches||e.pointerType!=='mouse')return;const b=host.getBoundingClientRect();cancelAnimationFrame(raf);phase=(e.clientX-b.x)/b.width*4;paint(phase)});if(window.IntersectionObserver){let seen=new IntersectionObserver(([e])=>{if(e.isIntersecting){seen.disconnect();sweep()}});seen.observe(host)}
-}}
+const page=0,rm=matchMedia('(prefers-reduced-motion:reduce)');
 if(!window.IntersectionObserver||rm.matches)return;
 const watcher=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;watcher.unobserve(target);target.classList.add('ax-arrive');setTimeout(()=>target.classList.remove('ax-arrive'),1100)}),{threshold:.4});
 for(const title of document.querySelectorAll(['#projects .sectionTop h2,#simulations .sec-rail h2','.head h2','#campaigns h2,#videos h2'][page])){if(title.closest('dialog')||title.querySelector('.glint'))continue;let j=0;const walk=document.createTreeWalker(title,NodeFilter.SHOW_TEXT),text=[];while(walk.nextNode())text.push(walk.currentNode);for(let n of text){if(!n.textContent.trim())continue;let frag=document.createDocumentFragment();for(let word of n.textContent.split(/(\s+)/)){if(!word.trim()){frag.append(word);continue}let box=document.createElement('span'),b=document.createElement('b');b.textContent=word;box.className='ax-word';box.style.setProperty('--lag',j++*85+'ms');box.append(b);frag.append(box)}n.replaceWith(frag)}watcher.observe(title)}
