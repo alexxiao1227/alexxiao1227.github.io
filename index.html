@@ -2980,6 +2980,17 @@ c.insertAdjacentHTML('beforeend','<small class="ax-berkeley-credit">Berkeley · 
 let raf=0;function move(){raf=0;if(rm.matches)return;const b=shot.getBoundingClientRect();if(b.top>innerHeight||b.bottom<0)return;shot.style.setProperty('--dy',((b.top+b.height*.5-innerHeight*.5)*-.055).toFixed(1)+'px')}
 function queue(){if(!raf)raf=requestAnimationFrame(move)}if(window.IntersectionObserver){const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){shot.classList.add('arrived');queue();window.addEventListener('scroll',queue,{passive:true})}else{shot.classList.remove('arrived');window.removeEventListener('scroll',queue)}},{threshold:.08});io.observe(shot)}
 })();</script>
-</body>
+<style id="metric-tints">
+@supports (background-clip:text){@media(forced-colors:none){
+.byline [data-case=nike]{--tones:#d8ef86,#fffbd0,#bcf4bb,#d5f283}
+.byline [data-case=salesforce]{--tones:#a1c4ff,#e1f6ff,#88e4ff,#a6beff;--offset:-4s}
+.byline [data-case=ditto]{--tones:#ffadce,#ffe2d9,#e9b4ff,#ffb3ce;--offset:-8s}
+[data-theme=light] .byline [data-case=nike]{--tones:#526a0e,#325c31,#476a15,#56600f}
+[data-theme=light] .byline [data-case=salesforce]{--tones:#185497,#126580,#214a97,#135586}
+[data-theme=light] .byline [data-case=ditto]{--tones:#942559,#944735,#773b86,#942559}
+.byline button[data-case]>b{background:linear-gradient(108deg,var(--tones)) 50% 50% / 240% 100% no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;padding-inline:.045em;margin-inline:-.045em;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.byline button[data-case]>b{animation:tintFlow 8s ease-in-out var(--offset,0s) infinite alternate paused}.byline.in-sight button[data-case]>b{animation-play-state:running}}
+@keyframes tintFlow{from{background-position:0% 50%;filter:hue-rotate(-6deg)}to{background-position:100% 50%;filter:hue-rotate(8deg)}}
+}}</style><script>(()=>{const row=document.querySelector('.byline');if(!row)return;let visible=true;const sync=()=>row.classList.toggle('in-sight',visible&&!document.hidden);if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(row);else sync();document.addEventListener('visibilitychange',sync)})();</script></body>
 </html>
 
