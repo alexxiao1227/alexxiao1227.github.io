@@ -734,7 +734,7 @@ footer .built a{text-decoration:underline;text-decoration-color:var(--line-2);te
 .tile{position:absolute;display:block;width:calc(var(--size) * var(--z));aspect-ratio:1;left:var(--x);top:var(--y);translate:-50% -50%;overflow:visible;z-index:2;outline-offset:6px}
 .print{display:grid;place-items:center;width:100%;height:100%;background:var(--c);box-shadow:0 16px 30px -10px #0006,0 2px 6px #0001,inset 0 0 0 1px #ffffff28;border-radius:12%;transform:rotate(var(--a));overflow:hidden;transition:transform .42s var(--ease)}.print img{width:100%;height:100%;object-fit:contain;pointer-events:none}.b0 img{filter:brightness(0) invert(1);width:65%}.b5 img{width:79%}.b1 img{width:88%}.b8 img{width:81%;filter:brightness(.97)}.b3 img{width:63%}.b10 img,.b9 img{transform:scale(1.07)}
 .tagline{position:absolute;top:calc(100% + 7px);left:50%;translate:-50% 3px;opacity:0;background:var(--ink);color:var(--field);border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap;pointer-events:none;transition:.25s}.tile:is(:hover,:focus-visible){z-index:5}.tile:is(:hover,:focus-visible) .tagline{opacity:1;translate:-50% 0}.tile:is(:hover,:focus-visible) .print{transform:rotate(0deg) scale(1.17)}
-#curtain{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;isolation:isolate}.flat{position:absolute;inset:0;background:var(--field)}.clipname{display:block;position:absolute;white-space:nowrap;transform-origin:center;font-weight:500;line-height:1.08;letter-spacing:-.078em}.running .flight{visibility:hidden}.fly{position:absolute;display:grid;place-items:center;overflow:hidden;border-radius:12%;box-shadow:0 8px 28px -6px #0004;background:var(--c)}.fly img{height:100%;object-fit:contain}.skipIntro{position:absolute;right:5vw;bottom:5svh;pointer-events:auto;color:var(--ink-2);font-size:.84rem;padding:12px 14px}
+#curtain{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;isolation:isolate}.flat{position:absolute;inset:0;background:var(--field)}.clipname{display:block;position:absolute;white-space:nowrap;transform-origin:center;font-weight:500;line-height:1.08;letter-spacing:-.078em}.running main{z-index:99998}.running .hero.wrap{overflow:visible}.running .hero .flight{visibility:visible;z-index:100000;pointer-events:none}.running .hero .flight *{pointer-events:none!important}.running .hero .flight .tile{transition:none;box-shadow:none;background:none}.running .hero .flight .tile::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(130deg,#66768830,#353f4d22);box-shadow:inset 0 0 0 1px #9eb5c931,0 8px 24px #0001;animation:plate-arrival 2800ms both}@keyframes plate-arrival{0%,72%{opacity:0}97%,100%{opacity:1}}.running .hero .flight .tile .print,.running .hero .flight .build-card{transition:none}.running .hero .flight .tile .foil:before{animation-play-state:paused}.running #curtain{pointer-events:auto}.fly{position:absolute;display:grid;place-items:center;overflow:hidden;border-radius:12%;box-shadow:0 8px 28px -6px #0004;background:var(--c)}.fly img{height:100%;object-fit:contain}.skipIntro{position:absolute;right:5vw;bottom:5svh;pointer-events:auto;color:var(--ink-2);font-size:.84rem;padding:12px 14px}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}.pc{display:flex;flex-direction:column;overflow:hidden;min-width:0}.plate{display:grid;position:relative;place-items:center;isolation:isolate;overflow:hidden;background:#e5eef1;color:#133343;aspect-ratio:1.72}.plate:before{content:'';position:absolute;inset:0;background:radial-gradient(#3f657037 .85px,transparent 1px) 50% 50%/14px 14px;z-index:-1}.plate img,.plate svg{width:100%;height:100%;position:absolute;object-fit:contain}.plate img{mix-blend-mode:multiply;transform:translateY(-5%) scale(.89)}.plate span{position:absolute;font:500 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;top:14px;left:17px}.beam{background:#f1eae0;color:#553c2e}.pc-copy{flex:1;display:flex;flex-direction:column;padding:clamp(19px,2.1vw,32px)}.pc-copy h3{font-size:clamp(2rem,3.2vw,3rem);font-weight:500;letter-spacing:-.055em;line-height:1.05}.pc-copy small{font-size:.85rem;color:var(--ice);margin:6px 0 16px}.pc-copy p{font-size:1rem;line-height:1.48;color:var(--ink-2);margin-bottom:14px}.pc-copy b{color:var(--ink);font-weight:500}.pc-copy .study-link{border-top:1px solid var(--line-2);margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:17px;text-align:left}.pc-copy .study-link:hover{color:var(--ice)}.pc-copy .study-link span{font-size:1.35em;transition:transform .2s}.pc-copy .study-link:hover span{transform:translateX(4px)}
 #lab{position:fixed;margin:auto;width:min(96vw,1450px);height:94dvh;max-width:100%;max-height:100%;background:var(--field);color:var(--ink);border:1px solid var(--line-2);border-radius:18px;overflow:hidden;padding:0}#lab::backdrop{background:#000a;backdrop-filter:blur(7px)}#lab header{height:54px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}#lab iframe{width:100%;height:calc(100% - 54px);display:block;border:none;background:white}#lab button{padding:6px 14px;border-radius:99px;border:1px solid var(--line-2)}html:has(#lab[open]){overflow:hidden}
 @media(min-width:901px) and (max-width:1100px){.nav ul a{padding-inline:6px}.nav .kbd-btn{font-size:0;gap:0}.readout{padding:15px 10px}.sec{grid-template-columns:195px minmax(0,1fr);gap:26px}.hero-row{gap:24px}.hero-actions .btn{padding:10px 13px}}
@@ -2521,6 +2521,7 @@ document.querySelectorAll('[data-role]').forEach(function(el){el.addEventListene
 
  function track(){
  const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;
+ const key=w+':'+h;if(field.dataset.gridSize===key&&anim.length)return;field.dataset.gridSize=key;
  const duration=31000,phase=anim.length?(anim[0].currentTime||0)/duration%1:0;
  field.classList.add('orbit');anim.forEach(a=>a.cancel());const angle=-10*Math.PI/180;
  const step=w*.218,rise=h*.326;
@@ -2529,6 +2530,7 @@ document.querySelectorAll('[data-role]').forEach(function(el){el.addEventListene
  anim=tiles.map((el,j)=>{
  let frames=[];for(let i=0;i<=256;i++){
  const q=(j%4+.5+i/256*4)%4,edge=Math.min(q,4-q);
+ if(q===0)frames.push({transform:lane(2*step,j<4?-rise:rise),opacity:0,offset:i/256});
  frames.push({transform:pos(j,i/256),opacity:Math.min(1,edge/.395),offset:i/256});
  }
  el.style.setProperty('--home',pos(j,0));
@@ -2551,8 +2553,8 @@ const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAl
 let clean=null;
 function intro(){
  if(reduce.matches||!Element.prototype.animate||clean)return;
- const stage=document.createElement('div');stage.id='curtain';stage.innerHTML='<div class="flat"></div><button class="skipIntro" type="button">Skip intro</button>';document.body.append(stage);
- let timer;const end=()=>{clearTimeout(timer);root.classList.remove('running');stage.remove();clean=null;['keydown','wheel','touchmove','resize','scroll'].forEach(t=>window.removeEventListener(t,end))};clean=end;
+ const stage=document.createElement('div');stage.id='curtain';stage.innerHTML='<div class="flat"></div><button class="skipIntro" type="button">Skip intro</button>';$('main').append(stage);
+ let timer,done=false;const own=[];const end=()=>{if(done)return;done=true;clearTimeout(timer);for(const a of own)a.cancel();root.classList.remove('running');stage.remove();clean=null;['keydown','wheel','touchmove','resize','scroll'].forEach(t=>window.removeEventListener(t,end))};clean=end;
  ['keydown','wheel','touchmove','resize','scroll'].forEach(t=>window.addEventListener(t,end,{passive:true}));stage.querySelector('button').onclick=end;
  timer=setTimeout(end,3250);root.classList.add('running');all('.flight .tile').forEach(el=>el.getAnimations().forEach(a=>{if(a.id==='brand-orbit'){a.pause();a.currentTime=0}}));
  const deal=all('.flight .tile');const W=innerWidth,H=innerHeight,C=W/2,D=H/2,f=Math.min(47,Math.max(26,W*.035)),s=Math.min(127,Math.max(70,W*.105)),gap=s*.5+f*.55;
@@ -2563,15 +2565,30 @@ function intro(){
  // During the deal the name opens around the stack, then yields to the portrait.
  ['Alex','Xiao'].forEach((label,i)=>{const n=document.createElement('span'),dir=i?1:-1;n.className='clipname';n.setAttribute('aria-hidden','true');n.textContent=label;n.style.cssText='font-size:'+f+'px;left:0;top:0;';stage.append(n);const box=n.getBoundingClientRect();const p=(d,dy=0)=>pose(C-box.width/2+dir*(box.width/2+d),D-box.height/2+dy,1);
  n.animate([{transform:p(f*.13,10),opacity:0,easing:ease},{transform:p(f*.13),opacity:1,offset:.12},{transform:p(f*.13),offset:.2,easing:ease},{transform:p(gap),offset:.36},{transform:p(gap),opacity:1,offset:.59,easing:'ease-in'},{transform:p(gap+f*.65),opacity:0,offset:.704},{opacity:0}],opts)});
- const holder=$('.portrait-trigger'),photoBox=holder.getBoundingClientRect(),photo=document.createElement('div');
- photo.className='introPortrait';photo.setAttribute('aria-hidden','true');photo.style.cssText='position:absolute;left:'+photoBox.left+'px;top:'+photoBox.top+'px;width:'+photoBox.width+'px;height:'+photoBox.height+'px';photo.append(holder.querySelector('.portrait-print').cloneNode(true));stage.append(photo);
- const photoDx=C-photoBox.left-photoBox.width/2,photoDy=D-photoBox.top-photoBox.height/2;
- photo.animate([{transform:pose(photoDx,photoDy,.42,0),opacity:0},{offset:.61,transform:pose(photoDx,photoDy,.42,0),opacity:0,easing:'cubic-bezier(.4,0,.2,1)'},{offset:.735,transform:pose(photoDx*.6,photoDy*.6,.78,-3),opacity:1,easing:'cubic-bezier(.18,.83,.22,1)'},{offset:.94,transform:pose(0,0,1),opacity:1},{transform:pose(0,0,1),opacity:1}],opts);
+ // Animate the actual grid. Keep its layout transforms intact throughout the deal.
+ const field=$('.hero .flight'),card=field.querySelector('.build-card');
+ const go=(el,frames)=>{const a=el.animate(frames,opts);own.push(a);return a};
+ const rect=field.getBoundingClientRect(),midX=rect.left+rect.width/2,midY=rect.top+rect.height/2;
+ const move=(x,y)=>x+'px '+y+'px',shift=(x,y)=>'calc(-50% + '+x+'px) calc(-50% + '+y+'px)';
+ const release='cubic-bezier(.18,.8,.22,1)',draw='cubic-bezier(.4,0,.2,1)';
+ const homes=deal.map(el=>{const b=el.getBoundingClientRect();return {el,x:C-b.left-b.width/2,y:D-b.top-b.height/2,sc:s/el.querySelector('.print').offsetWidth}});
+ const dx=C-midX,dy=D-midY;
+ go(card,[{translate:move(dx,dy),rotate:'4deg',opacity:0,offset:0},{translate:move(dx,dy),rotate:'4deg',opacity:0,offset:.61,easing:draw},{translate:move(dx*.60,dy*.60),rotate:'1deg',opacity:1,offset:.735,easing:release},{translate:'0px 0px',rotate:'0deg',opacity:1,offset:.97},{translate:'0px 0px',rotate:'0deg',opacity:1}]);
+ const targetScale=parseFloat(getComputedStyle(card).scale)||1;
+ go(card,[{scale:String(.42*targetScale),offset:0},{scale:String(.42*targetScale),offset:.61,easing:draw},{scale:String(.78*targetScale),offset:.735,easing:release},{scale:String(targetScale),offset:.97},{scale:String(targetScale)}]);
+ for(const el of [field.querySelector('.mx-parts'),field.querySelector('.orbit-note'),card.querySelector('.flip-mark')])if(el)go(el,[{opacity:0,offset:0},{opacity:0,offset:.745,easing:release},{opacity:1,offset:.985},{opacity:1}]);
+ homes.forEach(({el,x,y,sc},i)=>{
+  const t=.223+i*.34/Math.max(1,deal.length-1),twist=(i%2?1:-1)*(3+i%4),land=.935+(i%4)*.017,stack=shift(x,y),stop='-50% -50%';
+  // Translation is independent of the continuous track's transform, even on resize.
+  go(el,[{translate:stack,opacity:0,offset:0},{translate:stack,opacity:0,offset:t},{translate:stack,opacity:1,offset:t+.012},{translate:stack,opacity:1,offset:.63,easing:draw},{translate:shift(x*.94,y*.94),opacity:1,offset:.69,easing:'cubic-bezier(.14,.78,.21,1)'},{translate:stop,opacity:1,offset:land},{translate:stop,opacity:1}]);
+  const poseLogo=(scale,turn,offset,easing='linear')=>({scale:String(scale),rotate:(10+turn)+'deg',offset,easing});
+  go(el.querySelector('.print'),[poseLogo(.01,0,0),poseLogo(sc*(i?.78:.08),-twist*1.35,t,ease),poseLogo(sc,twist,t+.046),poseLogo(sc,twist,.63,draw),poseLogo(sc*1.08,twist*2.3,.69,release),poseLogo(1,-10,land),poseLogo(1,-10,1)]);
+ });
+ const finalFrame=go(field,[{opacity:1},{opacity:1}]);
+ finalFrame.finished.then(end,()=>{});
+ // The animation clock owns completion. A watchdog only protects abandoned timelines.
+ clearTimeout(timer);timer=setTimeout(end,5500);
 
- deal.forEach((el,i)=>{const box=el.getBoundingClientRect(),n=document.createElement('div'),a=parseFloat(el.style.getPropertyValue('--a'));n.className='fly '+el.classList[1];n.style.cssText='--c:'+el.style.getPropertyValue('--c')+';width:'+box.width+'px;height:'+box.height+'px;left:'+box.left+'px;top:'+box.top+'px';n.append(el.querySelector('img').cloneNode());stage.append(n);
- const x=C-box.left-box.width/2,y=D-box.top-box.height/2,sc=s/box.width,t=.223+i*.34/Math.max(1,deal.length-1),twist=(i%2?1:-1)*(3+i%4);const stack=pose(x,y,sc,twist);
- n.animate([{transform:pose(x,y,.01),opacity:0},{offset:t,transform:pose(x,y,sc*(i?.78:.08),-twist*1.35),opacity:0,easing:ease},{offset:t+.012,opacity:1},{offset:t+.046,transform:stack,opacity:1},{offset:.63,transform:stack,easing:'cubic-bezier(.4,0,.2,1)'},{offset:.69,transform:pose(x*.94,y*.94,sc*1.08,twist*2.3),easing:'cubic-bezier(.14,.78,.21,1)'},{offset:.94+(i%4)*.014,transform:pose(0,0,1,a)},{transform:pose(0,0,1,a)}],opts)});
- timer&&clearTimeout(timer);timer=setTimeout(end,2820);
 }
 $('.replay').onclick=()=>{if(scrollY>10){window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>requestAnimationFrame(intro))}else intro()};
 if(!window.__viaRift&&!window.__skipRift&&!location.hash&&scrollY<8 && performance.getEntriesByType('navigation')[0]?.type!=='back_forward')intro();
@@ -2733,7 +2750,7 @@ function scene(enter,source){
   const arrive=(el,dx,dy,tilt,a,b)=>{
    // A single uninterrupted translation. Scaling and fading can't restart the movement curve.
    glide(el,[{translate:dx+'px '+dy+'px',rotate:tilt+'deg',easing:'cubic-bezier(.32,.06,.19,1)'},{translate:'0px 0px',rotate:'0deg'}],a,b);
-   glide(el,[{scale:toTable?'.29':'.07',easing:'cubic-bezier(.18,.58,.2,1)'},{scale:'1'}],a,b-.055);
+   const finalScale=getComputedStyle(el).scale;glide(el,[{scale:toTable?'.29':'.07',easing:'cubic-bezier(.18,.58,.2,1)'},{scale:finalScale==='none'?'1':finalScale}],a,b-.055);
    glide(el,[{opacity:0},{opacity:1}],a,a+.15);
   };
   const reveal=(node,a,b,dy=20)=>glide(node,[{opacity:0,translate:`0 ${dy}px`,easing:smooth},{opacity:1,translate:'0 0'}],a,b);
@@ -2758,7 +2775,7 @@ function scene(enter,source){
    const dx=x-tx,dy=y-ty,shift=(n)=>'calc(-50% + '+n.toFixed(3)+'px)';
    const from=shift(-.42*dx-.13*dy)+' '+shift(-.42*dy+.13*dx);
    glide(el,[{translate:from,easing:'cubic-bezier(.21,.67,.24,1)'},{translate:'-50% -50%'}],start,stop);
-   glide(el,[{opacity:0},{opacity:1}],start,start+.14);
+   glide(el,[{opacity:0},{opacity:1}],start,start+.14);starts[starts.length-1].effect.updateTiming({fill:'backwards'});
    glide(el.querySelector('.print'),[{scale:'.32',rotate:'13deg',easing:'cubic-bezier(.18,.76,.2,1)'},{scale:'1',rotate:'0deg'}],start,stop);
   });
  }
