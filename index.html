@@ -1035,7 +1035,14 @@ input[type=range][data-caught]::-moz-range-thumb{box-shadow:0 0 0 2px #111922,0 
  100%{background-position:100% 50%;filter:hue-rotate(0deg)}
 }
 </style>
-</head>
+<style id="signature-pass">
+@supports (background-clip:text){@media(forced-colors:none){
+ body .glint:has(>div){color:transparent}body .glint:not(:has(>div)),body .glint>div{background:linear-gradient(108deg,#b6dcff,#83baff 23%,#98edff 40%,#effbff 51%,#92caff 63%,#a9bfff 80%,#daf4ff) 100% 50% / 215% 100% no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.06em .09em;margin:0 -.09em;}
+ :root[data-theme=light] .glint,:root[data-theme=light] .glint>div{background-image:linear-gradient(110deg,#163867,#126381,#214c92,#00607a)}
+ @media(prefers-reduced-motion:no-preference){.glint.arrive,.glint.arrive>div{animation:glide 1.75s ease-in-out both}.glint:hover:not(.arrive),.glint:hover:not(.arrive)>div{animation:glide 1.5s ease-in-out}}
+}}
+@keyframes glide{0%{background-position:0% 50%;filter:hue-rotate(-18deg)}55%{filter:hue-rotate(18deg)}100%{background-position:100% 50%;filter:hue-rotate(0deg)}}
+</style></head>
 <body>
 <a class="skip" href="#simulations">Skip to content</a>
 <div class="field" aria-hidden="true"><div class="glow"></div><div class="glow b"></div><div class="spot"></div></div>
@@ -1325,7 +1332,7 @@ input[type=range][data-caught]::-moz-range-thumb{box-shadow:0 0 0 2px #111922,0 
   <div class="wrap contact-wrap">
     <div class="rv">
       <img class="contact-avatar" src="ax-e32.jpg" alt="Alex Xiao" width="146" height="146" loading="lazy" decoding="async">
-      <h2>Let's build something people talk about.</h2>
+      <h2>Let's build something people <span class="glint">talk about.</span></h2>
       <p>I’m interested in supply chain, hardware operations and product roles. The fastest way to reach me is by email.</p>
     </div>
     <div class="glass contact-card rv">
@@ -2923,6 +2930,7 @@ if(window.__viaRift&&!media.matches){try{scene(true)}catch{clear()}}else delete 
 })();
 </script><script>(()=>{const q=s=>document.querySelector(s);const watch=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('mx-out',!e.isIntersecting)));document.querySelectorAll('.mx-mat,.mx-vex').forEach(n=>watch.observe(n));const rest=()=>document.documentElement.classList.toggle('mx-away',document.hidden||!!q('dialog[open]'));document.addEventListener('visibilitychange',rest);document.querySelectorAll('dialog').forEach(el=>new MutationObserver(rest).observe(el,{attributeFilter:['open']}));rest();const b=q('.mx-notebook'),pause=q('.mx-pause');if(b){b.onclick=()=>q('.book.vexCover').click();pause.onclick=()=>{const stop=b.parentNode.classList.toggle('mx-paused');pause.setAttribute('aria-label',(stop?'Resume':'Pause')+' notebook motion');pause.querySelector('path').setAttribute('d',stop?'M5 3L17 10 5 17Z':'M5 4h3v12H5zm7 0h3v12h-3z')}}})();
 (()=>{const work=document.querySelector('#work');if(!work)return;document.querySelectorAll('a[href="#work"]:not([data-reels])').forEach(a=>a.addEventListener('click',()=>work.querySelector('[data-mode="board"]').click()));})();
-</script></body>
+</script><script>(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const watch=new IntersectionObserver(entries=>{for(const {target,isIntersecting} of entries){if(!isIntersecting)continue;watch.unobserve(target);target.classList.add('arrive');target.addEventListener('animationend',()=>target.classList.remove('arrive'),{once:true})}},{threshold:.55});document.querySelectorAll('.glint').forEach(n=>watch.observe(n))})();</script></body>
 </html>
 
